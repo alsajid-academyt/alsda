@@ -1,0 +1,2920 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b0614">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="بوكس السعادة">
+<meta name="mobile-web-app-capable" content="yes">
+<title>بوكس السعادة | موسوعة وألعاب الأزواج 3D</title>
+<style>
+  :root {
+    --bg-deep: #0b0614;
+    --bg-mid: #160a29;
+    --bg-card: rgba(27, 15, 45, 0.86);
+    --bg-card-solid: #1b0f2d;
+    --glass: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.12);
+    --blue: #38bdf8;
+    --blue-dark: #0284c7;
+    --blue-glow: rgba(56, 189, 248, 0.35);
+    --pink: #fb7185;
+    --pink-dark: #ff2a6d;
+    --pink-glow: rgba(255, 42, 109, 0.4);
+    --gold: #f5b041;
+    --gold-glow: rgba(245, 176, 65, 0.35);
+    --green: #10b981;
+    --text-main: #f8f2ff;
+    --text-muted: #b8a5d6;
+    --radius-lg: 22px;
+    --radius-md: 15px;
+    --radius-sm: 11px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Tahoma, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 0%, rgba(255, 42, 109, 0.16) 0%, transparent 45%),
+                linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    padding-bottom: 92px;
+    overflow-x: hidden;
+    user-select: none;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
+  /* Sticky Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    background: rgba(11, 6, 20, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+  }
+
+  .brand-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--blue), #fff 48%, var(--pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.3px;
+  }
+
+  .brand-sub {
+    font-size: 0.65rem;
+    color: var(--gold);
+    font-weight: 700;
+    display: block;
+    margin-top: -2px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-icon {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 7px 10px;
+    border-radius: 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: transform 0.14s ease, background 0.2s;
+  }
+  .btn-icon:active { transform: scale(0.93); }
+  .btn-icon.accent {
+    background: linear-gradient(135deg, var(--blue-dark), var(--pink-dark));
+    border: none;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(255, 42, 109, 0.32);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  /* Sections */
+  .section { display: none; animation: fadeUp 0.28s ease; }
+  .section.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 8px;
+  }
+  .section-header h3 { font-size: 1.05rem; font-weight: 800; color: #fff; }
+
+  /* Hero Card */
+  .hero-card {
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.22) 0%, rgba(27, 15, 45, 0.9) 50%, rgba(255, 42, 109, 0.24) 100%);
+    border: 1px solid rgba(245, 176, 65, 0.38);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(245,176,65,0.12), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-info h2 { font-size: 1.15rem; font-weight: 900; margin-bottom: 4px; color: #fff; }
+  .hero-info p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; }
+  .hero-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+  /* Intensity Bar */
+  .card-box {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 15px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  .intensity-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .int-btn {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 8px 3px;
+    border-radius: 12px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+    text-align: center;
+  }
+  .int-btn.active {
+    background: linear-gradient(135deg, var(--pink-dark), #b5179e);
+    color: #fff;
+    box-shadow: 0 4px 12px var(--pink-glow);
+  }
+
+  /* Dashboard Grid */
+  .cat-heading {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin: 16px 2px 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+  }
+
+  .game-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 15px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .game-card:active { transform: scale(0.96); }
+  .game-card:hover { border-color: rgba(245, 176, 65, 0.5); }
+
+  .game-card.wide {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    text-align: right;
+    gap: 14px;
+    padding: 16px;
+    background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(27,15,45,0.94) 50%, rgba(255,42,109,0.16));
+    border-color: rgba(245, 176, 65, 0.42);
+  }
+  .game-ico { font-size: 2rem; margin-bottom: 6px; display: inline-block; }
+  .game-card.wide .game-ico { font-size: 2.5rem; margin-bottom: 0; }
+  .game-title { font-size: 0.94rem; font-weight: 800; color: #fff; margin-bottom: 3px; }
+  .game-desc { font-size: 0.74rem; color: var(--text-muted); line-height: 1.4; }
+  .badge {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    background: var(--gold);
+    color: #000;
+    font-size: 0.64rem;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, var(--pink-dark), #c9184a);
+    color: #fff;
+    border: none;
+    padding: 13px;
+    border-radius: 14px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px var(--pink-glow);
+    transition: transform 0.14s;
+    margin-top: 10px;
+  }
+  .btn-primary.blue {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    color: #04131f;
+    box-shadow: 0 6px 18px var(--blue-glow);
+  }
+  .btn-primary.dual {
+    background: linear-gradient(135deg, var(--blue-dark), var(--pink-dark));
+    box-shadow: 0 6px 18px rgba(155, 65, 180, 0.4);
+  }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-secondary {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    color: #fff;
+    border: 1px solid var(--border);
+    padding: 11px;
+    border-radius: 13px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .btn-secondary:active { transform: scale(0.97); }
+
+  /* Inputs & Chips */
+  .input-field {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 14px;
+    color: #fff;
+    font-size: 0.88rem;
+    outline: none;
+    margin-bottom: 10px;
+  }
+  .input-field:focus { border-color: var(--gold); }
+
+  .chip-scroll {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .chip-scroll::-webkit-scrollbar { display: none; }
+  .chip {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--gold); color: #000; border-color: var(--gold); }
+
+  /* 3D Stage */
+  .stage-3d-wrap {
+    position: relative;
+    background: radial-gradient(circle at 50% 42%, #2a144a 0%, #0d061a 100%);
+    border: 1px solid rgba(245, 176, 65, 0.42);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    touch-action: none;
+  }
+  .stage-3d-wrap canvas {
+    display: block;
+    width: 100%;
+    height: 270px;
+    cursor: grab;
+  }
+  .stage-3d-wrap canvas:active { cursor: grabbing; }
+
+  .stage-overlay-top {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .stage-overlay-top > * { pointer-events: auto; }
+  .stage-pill {
+    background: rgba(11, 6, 20, 0.78);
+    border: 1px solid rgba(255,255,255,0.16);
+    color: #fff;
+    padding: 5px 9px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .stage-pill.active { background: var(--gold); color: #000; border-color: var(--gold); }
+
+  .stage-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .legend-3d {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  .dot-m { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--blue); margin-left:4px; box-shadow:0 0 6px var(--blue); }
+  .dot-f { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--pink); margin-left:4px; box-shadow:0 0 6px var(--pink); }
+
+  .pos-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .meta-tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .pos-details {
+    text-align: right;
+    background: rgba(255,255,255,0.04);
+    border-radius: 16px;
+    padding: 13px;
+  }
+  .pos-details h4 { color: var(--gold); font-size: 0.83rem; margin: 8px 0 3px; }
+  .pos-details h4:first-child { margin-top: 0; }
+  .pos-details p { font-size: 0.84rem; line-height: 1.55; color: #ece4f6; }
+
+  /* Board Game (30 Tiles) */
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .board-tile {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 6px 3px;
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    font-size: 0.68rem;
+    text-align: center;
+  }
+  .board-tile.special { border-color: rgba(245,176,65,0.5); background: rgba(245,176,65,0.1); }
+  .board-tile.finish { background: linear-gradient(135deg, rgba(56,189,248,0.28), rgba(255,42,109,0.28)); border-color: var(--gold); }
+  .tile-num { position: absolute; top: 3px; right: 5px; font-size: 0.6rem; color: var(--text-muted); font-weight: 800; }
+  .tokens-wrap { display: flex; gap: 3px; margin-top: 3px; }
+  .token { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.6); }
+  .token.m { background: var(--blue); }
+  .token.f { background: var(--pink); }
+
+  /* Scratch Card */
+  .scratch-container {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    height: 190px;
+    margin: 14px auto;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    background: radial-gradient(circle, #2b124c, #140824);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  }
+  .scratch-secret {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    text-align: center;
+  }
+  .scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  /* Wheel Canvas */
+  .wheel-stage {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin: 12px auto 16px;
+  }
+  .wheel-pointer {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 24px solid var(--gold);
+    z-index: 10;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7));
+  }
+  #wheel-canvas { width: 100%; height: 100%; display: block; }
+
+  /* Triple Dice */
+  .dice-3-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .die-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+    border: 1.5px solid var(--blue);
+    border-radius: 16px;
+    padding: 14px 6px;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 6px;
+    transition: transform 0.25s;
+  }
+  .die-card.rolling { transform: rotateX(360deg) scale(0.92); }
+  .die-card.pink { border-color: var(--pink); }
+  .die-card.gold { border-color: var(--gold); }
+  .die-lbl { font-size: 0.68rem; color: var(--text-muted); font-weight: 700; }
+  .die-val { font-size: 0.92rem; font-weight: 900; color: #fff; line-height: 1.3; }
+
+  .timer-big {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    margin: 6px 0;
+  }
+
+  /* Progress Bar */
+  .prog-track { width: 100%; height: 9px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin: 10px 0; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--pink), var(--gold)); transition: width 0.35s ease; }
+
+  /* Fantasy Rating Row */
+  .fantasy-row {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px;
+    margin-bottom: 8px;
+    text-align: right;
+  }
+  .fantasy-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+  .f-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 6px;
+    border-radius: 10px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .f-btn.yes.active { background: rgba(255,42,109,0.28); border-color: var(--pink); color: #fff; }
+  .f-btn.maybe.active { background: rgba(245,176,65,0.28); border-color: var(--gold); color: #fff; }
+  .f-btn.no.active { background: rgba(255,255,255,0.16); border-color: #999; color: #fff; }
+
+  /* Coupons */
+  .coupon-card {
+    background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(255,42,109,0.14));
+    border: 1.5px dashed var(--gold);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    text-align: right;
+  }
+  .coupon-card.used { opacity: 0.45; filter: grayscale(0.7); }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(11, 6, 20, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 8px 2px 10px;
+    z-index: 120;
+  }
+  .nav-item {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.67rem;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+  .nav-item.active { color: var(--gold); }
+  .nav-item span.ico { font-size: 1.2rem; }
+
+  /* Modals */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--bg-card-solid);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: right;
+  }
+  .step-box {
+    background: rgba(255,255,255,0.05);
+    border-radius: 13px;
+    padding: 11px;
+    margin: 9px 0;
+    font-size: 0.81rem;
+    line-height: 1.6;
+  }
+
+  /* PIN Lock Overlay */
+  #pin-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, #1f0d3b, #0b0614);
+    z-index: 9998;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #pin-screen.active { display: flex; }
+  .pin-dots { display: flex; gap: 14px; margin: 18px 0 24px; }
+  .pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--gold); }
+  .pin-dot.filled { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px; }
+  .pin-key {
+    height: 58px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .pin-key:active { background: var(--pink-dark); }
+
+  /* Camouflage Screen */
+  #camo-screen {
+    position: fixed;
+    inset: 0;
+    background: #f5f7fa;
+    color: #1e293b;
+    z-index: 9999;
+    display: none;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  #camo-screen.active { display: block; }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    z-index: 2000;
+    display: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- PIN LOCK SCREEN -->
+<div id="pin-screen">
+  <div id="pin-logo-holder"></div>
+  <h2 style="margin-top:12px; font-size:1.25rem;">🔒 بوكس السعادة محمي برمز سري</h2>
+  <p id="pin-msg" style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">أدخل الرمز السري المكون من 4 أرقام</p>
+  <div class="pin-dots">
+    <div class="pin-dot" id="pd0"></div>
+    <div class="pin-dot" id="pd1"></div>
+    <div class="pin-dot" id="pd2"></div>
+    <div class="pin-dot" id="pd3"></div>
+  </div>
+  <div class="pin-pad">
+    <button class="pin-key" onclick="pinPress('1')">1</button>
+    <button class="pin-key" onclick="pinPress('2')">2</button>
+    <button class="pin-key" onclick="pinPress('3')">3</button>
+    <button class="pin-key" onclick="pinPress('4')">4</button>
+    <button class="pin-key" onclick="pinPress('5')">5</button>
+    <button class="pin-key" onclick="pinPress('6')">6</button>
+    <button class="pin-key" onclick="pinPress('7')">7</button>
+    <button class="pin-key" onclick="pinPress('8')">8</button>
+    <button class="pin-key" onclick="pinPress('9')">9</button>
+    <button class="pin-key" style="font-size:0.9rem;" onclick="pinClear()">مسح</button>
+    <button class="pin-key" onclick="pinPress('0')">0</button>
+    <button class="pin-key" style="font-size:0.9rem;" onclick="pinBack()">⌫</button>
+  </div>
+</div>
+
+<!-- CAMOUFLAGE DECOY SCREEN -->
+<div id="camo-screen">
+  <div style="max-width:560px; margin:0 auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #e2e8f0; padding-bottom:12px; margin-bottom:16px;">
+      <h3 style="font-size:1.1rem;">📝 مفكرة المهام والمشتريات اليومية</h3>
+      <button onclick="toggleCamo()" style="background:#e2e8f0; border:none; padding:7px 14px; border-radius:9px; font-weight:800; cursor:pointer; color:#334155;">عودة</button>
+    </div>
+    <div style="background:#fff; border-radius:14px; padding:16px; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+      <ul style="list-style:none; line-height:2.4; font-size:0.95rem;">
+        <li>☑️ سداد فاتورة الكهرباء والإنترنت المنزلي</li>
+        <li>⬜ شراء مستلزمات المطبخ (خضروات - فواكه - ألبان)</li>
+        <li>⬜ مراجعة جدول المواعيد الأسبوعي للعمل</li>
+        <li>⬜ الاتصال بصيانة التكييف قبل نهاية الأسبوع</li>
+        <li>☑️ تجديد اشتراك النادي الرياضي</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY HEADER -->
+<header>
+  <div class="brand" onclick="navTo('sec-home')">
+    <div id="header-logo"></div>
+    <div>
+      <span class="brand-title">بوكس السعادة</span>
+      <span class="brand-sub">موسوعة وألعاب الأزواج 3D</span>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-icon" id="sound-btn" onclick="toggleSound()" title="الصوت">🔊</button>
+    <button class="btn-icon accent" onclick="openModal('install-modal')">📲 تثبيت</button>
+    <button class="btn-icon" onclick="toggleCamo()">👁️ تمويه</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ==================== HOME SECTION ==================== -->
+  <div id="sec-home" class="section active">
+    <div class="hero-card">
+      <div id="hero-logo" style="flex-shrink:0;"></div>
+      <div class="hero-info">
+        <h2>أهلاً <span class="p1-name">الزوج</span> و <span class="p2-name">الزوجة</span> 💞</h2>
+        <p>تجربة زوجية فاخرة بدون إنترنت: مجسمات 3D تفاعلية، 56 وضعية، و11 لعبة متكاملة لتجديد الشغف.</p>
+        <div class="hero-btns">
+          <button class="btn-icon accent" onclick="openModal('install-modal')">📲 تثبيت على الهاتف</button>
+          <button class="btn-icon" onclick="openModal('settings-modal')">⚙️ الأسماء والقفل</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-box">
+      <div style="font-size:0.8rem; color:var(--text-muted); text-align:center; font-weight:700;">
+        🌡️ اختر مستوى الجرأة العام لجميع الألعاب:
+      </div>
+      <div class="intensity-tabs">
+        <button class="int-btn active" onclick="setLevel(0, this)">🌸 رومانسي</button>
+        <button class="int-btn" onclick="setLevel(1, this)">💫 مشوق</button>
+        <button class="int-btn" onclick="setLevel(2, this)">🔥 جريء</button>
+        <button class="int-btn" onclick="setLevel(3, this)">🌶️ قمة الشغف</button>
+      </div>
+    </div>
+
+    <div class="cat-heading">🧘‍♀️ الموسوعة التفاعلية ثلاثية الأبعاد</div>
+    <div class="games-grid">
+      <div class="game-card wide" onclick="navTo('sec-positions')">
+        <span class="badge">56 وضعية 3D تفاعلية</span>
+        <div class="game-ico">🧘‍♀️</div>
+        <div>
+          <div class="game-title">موسوعة الوضعيات 3D التفاعلية</div>
+          <div class="game-desc">مجسمات بشرية حقيقية قابلة للدوران 360° باللمس مع حركة الإيقاع، المفضلة، وتتبع الوضعيات المجربة.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-heading">🎲 ألعاب التحدي والحظ</div>
+    <div class="games-grid">
+      <div class="game-card wide" onclick="navTo('sec-board')">
+        <span class="badge">لعبة اللوح</span>
+        <div class="game-ico">🗺️</div>
+        <div>
+          <div class="game-title">رحلة السعادة (30 خانة)</div>
+          <div class="game-desc">لعبة لوح متكاملة بحجر نرد وقطع أزرق ووردي ومفاجآت وتحديات في كل خانة حتى الجائزة الكبرى!</div>
+        </div>
+      </div>
+
+      <div class="game-card" onclick="navTo('sec-tod')">
+        <div class="game-ico">🃏</div>
+        <div class="game-title">صراحة أم جرأة Pro</div>
+        <div class="game-desc">4 مستويات، تبديل تلقائي، عداد نقاط وعقوبات إغراء</div>
+      </div>
+
+      <div class="game-card" onclick="navTo('sec-scratch')">
+        <span class="badge">كشط حقيقي</span>
+        <div class="game-ico">✨</div>
+        <div class="game-title">كروت الكشط السحرية</div>
+        <div class="game-desc">اكشط البطاقة الذهبية بإصبعك لكشف التحدي أو الوضعية</div>
+      </div>
+
+      <div class="game-card" onclick="navTo('sec-wheel')">
+        <div class="game-ico">🎡</div>
+        <div class="game-title">عجلة الشغف المطورة</div>
+        <div class="game-desc">4 أوضاع للعجلة مع إمكانية إضافة تحدياتك الخاصة</div>
+      </div>
+
+      <div class="game-card" onclick="navTo('sec-dice')">
+        <div class="game-ico">🎲</div>
+        <div class="game-title">نرد الشغف الثلاثي</div>
+        <div class="game-desc">الحركة + المكان + الأسلوب مع مؤقت تنازلي</div>
+      </div>
+    </div>
+
+    <div class="cat-heading">🔥 ألعاب التقارب والرومانسية</div>
+    <div class="games-grid">
+      <div class="game-card" onclick="navTo('sec-strip')">
+        <div class="game-ico">🌡️</div>
+        <div class="game-title">سلم الإثارة (7 مراحل)</div>
+        <div class="game-desc">رحلة متدرجة لفك القيود ورفع الحرارة خطوة بخطوة</div>
+      </div>
+
+      <div class="game-card" onclick="navTo('sec-fantasy')">
+        <div class="game-ico">🔐</div>
+        <div class="game-title">بنك الرغبات السرية</div>
+        <div class="game-desc">30 خيالاً سرياً — يظهر فقط ما اتفق عليه الطرفان!</div>
+      </div>
+
+      <div class="game-card" onclick="navTo('sec-massage')">
+        <div class="game-ico">💆‍♀️</div>
+        <div class="game-title">جلسة المساج الحسي</div>
+        <div class="game-desc">دليل خطوة بخطوة مع مؤقت لكل منطقة وتبديل الأدوار</div>
+      </div>
+
+      <div class="game-card" onclick="navTo('sec-ice')">
+        <div class="game-ico">💬</div>
+        <div class="game-title">كسر الجليد والضحك</div>
+        <div class="game-desc">هل تفضل؟ • من الأكثر؟ • أسئلة القرب العميق</div>
+      </div>
+
+      <div class="game-card wide" onclick="navTo('sec-coupons')">
+        <div class="game-ico">🎟️</div>
+        <div>
+          <div class="game-title">بوكس قسائم الحب والمكافآت</div>
+          <div class="game-desc">قسائم رومانسية وجريئة قابلة للاستخدام مع إمكانية تصميم قسائمك الخاصة.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. POSITIONS 3D ENCYCLOPEDIA ==================== -->
+  <div id="sec-positions" class="section">
+    <div class="section-header">
+      <button class="btn-icon" onclick="navTo('sec-home')">← الرئيسية</button>
+      <h3>موسوعة الوضعيات 3D</h3>
+      <button class="btn-icon accent" onclick="randomPosition()">🎲 عشوائي</button>
+    </div>
+
+    <input type="text" id="pos-search" class="input-field" placeholder="🔍 ابحث باسم الوضعية أو الوصف..." oninput="filterPositions()">
+
+    <div class="chip-scroll" id="pos-cats">
+      <button class="chip active" onclick="selectPosCat('الكل', this)">الكل (56)</button>
+      <button class="chip" onclick="selectPosCat('المفضلة', this)">❤️ المفضلة</button>
+      <button class="chip" onclick="selectPosCat('رومانسية وتواصل', this)">رومانسية وتواصل</button>
+      <button class="chip" onclick="selectPosCat('الفارسة والقيادة', this)">الفارسة والقيادة</button>
+      <button class="chip" onclick="selectPosCat('عميقة ومثيرة', this)">عميقة ومثيرة</button>
+      <button class="chip" onclick="selectPosCat('خلفية', this)">خلفية</button>
+      <button class="chip" onclick="selectPosCat('جانبية ومريحة', this)">جانبية ومريحة</button>
+      <button class="chip" onclick="selectPosCat('جلوس واحتضان', this)">جلوس واحتضان</button>
+      <button class="chip" onclick="selectPosCat('وقوف وحماس', this)">وقوف وحماس</button>
+      <button class="chip" onclick="selectPosCat('حافة السرير ومبتكرة', this)">حافة السرير ومبتكرة</button>
+    </div>
+
+    <div class="card-box" style="text-align:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span id="pos-counter" style="font-size:0.8rem; color:var(--gold); font-weight:800;">1 / 56</span>
+        <span id="pos-cat-badge" style="font-size:0.74rem; background:rgba(255,42,109,0.22); color:var(--pink); padding:3px 10px; border-radius:12px; font-weight:800;"></span>
+      </div>
+
+      <h2 id="pos-title" style="font-size:1.15rem; margin-bottom:10px; color:#fff;"></h2>
+
+      <div class="stage-3d-wrap">
+        <div class="stage-overlay-top">
+          <button class="stage-pill" onclick="openZoom3D()">🔍 ملء الشاشة</button>
+          <span class="stage-pill" style="pointer-events:none;">👆 اسحب للتدوير 360°</span>
+        </div>
+        <canvas id="canvas-3d"></canvas>
+      </div>
+
+      <div class="stage-controls">
+        <button class="stage-pill" onclick="setCamPreset('side')">جانبي</button>
+        <button class="stage-pill" onclick="setCamPreset('front')">أمامي</button>
+        <button class="stage-pill" onclick="setCamPreset('top')">علوي</button>
+        <button class="stage-pill" id="btn-orbit" onclick="toggleAutoOrbit()">🔄 دوران 360°</button>
+        <button class="stage-pill active" id="btn-motion" onclick="toggleMotion()">💓 حركة الإيقاع</button>
+        <button class="stage-pill" onclick="zoomCam(0.15)">➕</button>
+        <button class="stage-pill" onclick="zoomCam(-0.15)">➖</button>
+      </div>
+
+      <div class="legend-3d">
+        <span><i class="dot-m"></i> <span class="p1-name">الزوج</span> (أزرق 3D)</span>
+        <span><i class="dot-f"></i> <span class="p2-name">الزوجة</span> (وردي 3D)</span>
+      </div>
+
+      <div class="pos-meta-row">
+        <span class="meta-tag" id="pos-diff">الصعوبة: سهل</span>
+        <span class="meta-tag" id="pos-int">الحميمية: ⭐⭐⭐⭐⭐</span>
+        <span class="meta-tag" id="pos-exc">الإثارة: ⭐⭐⭐⭐</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+        <button class="btn-secondary" id="btn-fav-pos" style="margin-top:0;" onclick="toggleFavPos()">🤍 إضافة للمفضلة</button>
+        <button class="btn-secondary" id="btn-tried-pos" style="margin-top:0;" onclick="toggleTriedPos()">⬜ جربناها؟</button>
+      </div>
+
+      <div class="pos-details">
+        <h4>📌 طريقة التطبيق خطوة بخطوة:</h4>
+        <p id="pos-how"></p>
+        <h4>🔥 سر الإثارة ونقطة التميز:</h4>
+        <p id="pos-why"></p>
+        <h4>💡 نصيحة ذهبية للراحة والمتعة:</h4>
+        <p id="pos-tip"></p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
+        <button class="btn-secondary" onclick="prevPos()">→ السابقة</button>
+        <button class="btn-secondary" onclick="nextPos()">التالية ←</button>
+      </div>
+      <button class="btn-primary dual" onclick="randomPosition()">🎲 اختيار وضعية عشوائية للتنفيذ الآن</button>
+    </div>
+  </div>
+
+  <!-- ==================== 2. BOARD GAME (رحلة السعادة) ==================== -->
+  <div id="sec-board" class="section">
+    <div class="section-header">
+      <button class="btn-icon" onclick="navTo('sec-home')">← الرئيسية</button>
+      <h3>🗺️ رحلة السعادة (30 خانة)</h3>
+      <button class="btn-icon" onclick="resetBoard()">🔄 إعادة</button>
+    </div>
+
+    <div class="card-box" style="text-align:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:0.84rem; font-weight:800;">
+        <span style="color:var(--blue);">🔵 <span class="p1-name">الزوج</span>: خانة <b id="b-p1">1</b></span>
+        <span id="b-turn-badge" style="background:var(--blue-dark); color:#fff; padding:4px 12px; border-radius:20px; font-size:0.76rem;">دور الزوج</span>
+        <span style="color:var(--pink);">🔴 <span class="p2-name">الزوجة</span>: خانة <b id="b-p2">1</b></span>
+      </div>
+
+      <div id="board-grid" class="board-grid"></div>
+
+      <div id="board-event-box" style="background:rgba(255,255,255,0.06); border:1px dashed var(--gold); border-radius:14px; padding:12px; margin:10px 0; min-height:66px; display:flex; align-items:center; justify-content:center; font-size:0.9rem; font-weight:700; color:var(--gold); line-height:1.5;">
+        ارمِ النرد لبدء رحلة السعادة نحو الخانة 30!
+      </div>
+
+      <button class="btn-primary dual" id="btn-roll-board" onclick="rollBoardDice()">🎲 ارمِ النرد الآن</button>
+    </div>
+  </div>
+
+  <!-- ==================== 3. TRUTH OR DARE PRO ==================== -->
+  <div id="sec-tod" class="section">
+    <div class="section-header">
+      <button class="btn-icon" onclick="navTo('sec-home')">← الرئيسية</button>
+      <h3>🃏 صراحة أم جرأة Pro</h3>
+      <span id="tod-lvl-lbl" style="font-size:0.78rem; color:var(--gold); font-weight:800;">رومانسي</span>
+    </div>
+
+    <div class="card-box" style="text-align:center;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:0.84rem; font-weight:800;">
+        <span style="color:var(--blue);">🔵 <span class="p1-name">الزوج</span>: <b id="tod-s1">0</b> نقطة</span>
+        <span id="tod-turn" style="background:rgba(255,255,255,0.1); padding:4px 12px; border-radius:20px; color:var(--gold);">الدور: الزوج</span>
+        <span style="color:var(--pink);">🔴 <span class="p2-name">الزوجة</span>: <b id="tod-s2">0</b> نقطة</span>
+      </div>
+
+      <span id="tod-badge" style="display:inline-block; padding:5px 16px; border-radius:20px; font-size:0.82rem; font-weight:800; background:var(--pink-dark); margin-bottom:10px;">اختر نوع البطاقة</span>
+      <div id="tod-text" style="min-height:110px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; font-weight:700; line-height:1.6; padding:10px;">
+        اضغط "سؤال صراحة" أو "تحدي جرأة" لبدء الدور!
+      </div>
+
+      <div id="tod-penalty" style="display:none; background:rgba(245,176,65,0.15); border:1px dashed var(--gold); border-radius:13px; padding:11px; color:var(--gold); font-size:0.88rem; margin-bottom:10px;"></div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn-primary blue" onclick="drawTOD('truth')">💬 سؤال صراحة</button>
+        <button class="btn-primary" onclick="drawTOD('dare')">🔥 تحدي جرأة</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;">
+        <button class="btn-secondary" style="margin-top:0; border-color:var(--green); color:#6ee7b7;" onclick="completeTOD()">✅ تم التنفيذ (+1 نقطة)</button>
+        <button class="btn-secondary" style="margin-top:0; border-color:var(--gold); color:var(--gold);" onclick="showPenalty()">💋 رفض؟ عقوبة إغراء!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. SCRATCH CARDS ==================== -->
+  <div id="sec-scratch" class="section">
+    <div class="section-header">
+      <button class="btn-icon" onclick="navTo('sec-home')">← الرئيسية</button>
+      <h3>✨ كروت الكشط السحرية</h3>
+      <span>🪙</span>
+    </div>
+
+    <div class="card-box" style="text-align:center;">
+      <p style="font-size:0.82rem; color:var(--text-muted);">امسح الطبقة الذهبية بإصبعك لتكشف التحدي أو المفاجأة السرية!</p>
+      <div class="scratch-container">
+        <div class="scratch-secret">
+          <span id="scratch-tag" style="font-size:0.74rem; color:var(--gold); font-weight:800; margin-bottom:6px;">مفاجأة بوكس السعادة</span>
+          <div id="scratch-text" style="font-size:1.05rem; font-weight:800; line-height:1.55; color:#fff;"></div>
+        </div>
+        <canvas id="scratch-canvas" class="scratch-canvas"></canvas>
+      </div>
+      <button class="btn-primary dual" onclick="newScratchCard()">✨ سحب كرت كشط جديد</button>
+    </div>
+  </div>
+
+  <!-- ==================== 5. MULTI-MODE SPIN WHEEL ==================== -->
+  <div id="sec-wheel" class="section">
+    <div class="section-header">
+      <button class="btn-icon" onclick="navTo('sec-home')">← الرئيسية</button>
+      <h3>🎡 عجلة الشغف المطورة</h3>
+      <span>✨</span>
+    </div>
+
+    <div class="chip-scroll">
+      <button class="chip active" onclick="setWheelMode('foreplay', this)">💋 مداعبات</button>
+      <button class="chip" onclick="setWheelMode('penalties', this)">🔥 عقوبات إغراء</button>
+      <button class="chip" onclick="setWheelMode('positions', this)">🧘‍♀️ وضعيات مفاجئة</button>
+      <button class="chip" onclick="setWheelMode('quick', this)">⚡ تحديات سريعة</button>
+    </div>
+
+    <div class="card-box" style="text-align:center;">
+      <div class="wheel-stage">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheel-canvas" width="320" height="320"></canvas>
+      </div>
+      <div id="wheel-result" style="min-height:54px; background:rgba(255,255,255,0.05); border-radius:14px; padding:10px; font-size:1rem; font-weight:800; color:var(--gold); display:flex; align-items:center; justify-content:center;">
+        اضغط "أدر العجلة" لبدء الدوران!
+      </div>
+      <button class="btn-primary" onclick="spinWheel()">🎡 أدر العجلة الآن</button>
+
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <input type="text" id="custom-wheel-in" class="input-field" style="margin-bottom:0;" placeholder="أضف خياراً خاصاً للعجلة...">
+        <button class="btn-icon accent" onclick="addWheelItem()">➕ إضافة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. TRIPLE PASSION DICE ==================== -->
+  <div id="sec-dice" class="section">
+    <div class="section-header">
+      <button class="btn-icon" onclick="navTo('sec-home')">← الرئيسية</button>
+      <h3>🎲 نرد الشغف الثلاثي</h3>
+      <span>⏳</span>
+    </div>
+
+    <div class="card-box" style="text-align:center;">
+      <div class="dice-3-grid">
+        <div class="die-card" id="die1">
+          <span class="die-lbl">الحركة</span>
+          <span class="die-val" id="d1-val">؟</span>
+        </div>
+        <div class="die-card pink" id="die2">
+          <span class="die-lbl">المكان</span>
+          <span class="die-val" id="d2-val">؟</span>
+        </div>
+        <div class="die-card gold" id="die3">
+          <span class="die-lbl">الأسلوب والمدة</span>
+          <span class="die-val" id="d3-val">؟</span>
+        </div>
+      </div>
+
+      <button class="btn-primary dual" onclick="rollTripleDice()">🎲 ارمِ النرد الثلاثي</button>
+
+      <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
+        <div style="font-size:0.8rem; color:var(--text-muted);">مؤقت التنفيذ التنازلي:</div>
+        <div id="dice-timer" class="timer-big">01:00</div>
+        <div style="display:flex; gap:7px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-icon" onclick="startDiceTimer(30)">30 ث</button>
+          <button class="btn-icon" onclick="startDiceTimer(60)">60 ث</button>
+          <button class="btn-icon" onclick="startDiceTimer(90)">90 ث</button>
+          <button class="btn-icon" onclick="startDiceTimer(120)">120 ث</button>
+          <button class="btn-icon" onclick="stopDiceTimer()">⏹️ إيقاف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. 7-STAGE ESCALATION ==================== -->
+  <div id="sec-strip" class="section">
+    <div class="section-header">
+      <button class="btn-icon" onclick="navTo('sec-home')">← الرئيسية</button>
+      <h3>🌡️ سلم الإثارة (7 مراحل)</h3>
+      <span id="strip-badge" style="color:var(--gold); font-weight:800; font-size:0.82rem;">1 / 7</span>
+    </div>
+
+    <div class="card-box">
+      <div class="prog-track"><div id="strip-prog" class="prog-fill" style="width:14%;"></div></div>
+      <h3 id="strip-title" style="color:#fff; margin:10px 0 6px; font-size:1.08rem;"></h3>
+      <p id="strip-desc" style="font-size:0.9rem; line-height:1.65; color:#e6dcf5; margin-bottom:12px;"></p>
+
+      <div id="strip-checks" style="margin-bottom:12px;"></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.05); padding:10px 14px; border-radius:13px; margin-bottom:10px;">
+        <span style="font-size:0.82rem; color:var(--text-muted);">مؤقت المرحلة:</span>
+        <span id="strip-timer" style="font-size:1.25rem; font-weight:900; color:var(--gold);">02:00</span>
+        <button class="btn-icon accent" onclick="startStripTimer(120)">▶️ ابدأ</button>
+      </div>
+
+      <button class="btn-primary" onclick="nextStrip()">الانتقال للمرحلة التالية 🔥</button>
+      <button class="btn-secondary" onclick="resetStrip()">إعادة من المرحلة الأولى</button>
+    </div>
+  </div>
+
+  <!-- ==================== 8. SECRET FANTASY MATCH ==================== -->
+  <div id="sec-fantasy" class="section">
+    <div class="section-header">
+      <button class="btn-icon" onclick="navTo('sec-home')">← الرئيسية</button>
+      <h3>🔐 بنك الرغبات السرية (30 خيالاً)</h3>
+      <button class="btn-icon" onclick="resetFantasy()">🔄 جديد</button>
+    </div>
+
+    <div class="card-box" id="fantasy-container"></div>
+  </div>
+
+  <!-- ==================== 9. GUIDED SENSUAL MASSAGE ==================== -->
+  <div id="sec-massage" class="section">
+    <div class="section-header">
+      <button class="btn-icon" onclick="navTo('sec-home')">← الرئيسية</button>
+      <h3>💆‍♀️ دليل جلسة المساج الحسي</h3>
+      <span>🕯️</span>
+    </div>
+
+    <div class="chip-scroll">
+      <button class="chip active" onclick="setMassageMode(0, this)">🌿 استرخاء عميق</button>
+      <button class="chip" onclick="setMassageMode(1, this)">🌸 رومانسي</button>
+      <button class="chip" onclick="setMassageMode(2, this)">🔥 مثير وحسي</button>
+    </div>
+
+    <div class="card-box" style="text-align:center;">
+      <div style="font-size:0.84rem; color:var(--gold); font-weight:800; margin-bottom:6px;">
+        المُدلّك الآن: <span id="msg-giver" style="color:var(--blue);">الزوج</span> &larr; المُستلقي: <span id="msg-receiver" style="color:var(--pink);">الزوجة</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.05); border-radius:16px; padding:15px; text-align:right; margin:10px 0;">
+        <div id="msg-step-num" style="font-size:0.76rem; color:var(--gold); font-weight:800;">المنطقة 1 من 5</div>
+        <h3 id="msg-zone" style="font-size:1.1rem; color:#fff; margin:4px 0 8px;"></h3>
+        <p id="msg-tech" style="font-size:0.88rem; line-height:1.6; color:#e6dcf5;"></p>
+      </div>
+
+      <div id="msg-timer" class="timer-big">02:00</div>
+      <div style="display:flex; gap:8px; justify-content:center; margin-bottom:10px;">
+        <button class="btn-icon accent" onclick="startMsgTimer(120)">▶️ ابدأ المؤقت (دقيقتان)</button>
+        <button class="btn-icon" onclick="swapMassageRoles()">🔄 تبديل الأدوار</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn-secondary" onclick="prevMsgStep()">→ المنطقة السابقة</button>
+        <button class="btn-primary" style="margin-top:8px;" onclick="nextMsgStep()">المنطقة التالية ←</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 10. ICEBREAKERS PACK ==================== -->
+  <div id="sec-ice" class="section">
+    <div class="section-header">
+      <button class="btn-icon" onclick="navTo('sec-home')">← الرئيسية</button>
+      <h3>💬 ألعاب كسر الجليد والضحك</h3>
+      <span>🎉</span>
+    </div>
+
+    <div class="chip-scroll">
+      <button class="chip active" onclick="setIceTab(0, this)">⚖️ هل تفضل؟</button>
+      <button class="chip" onclick="setIceTab(1, this)">👉 من الأكثر...؟</button>
+      <button class="chip" onclick="setIceTab(2, this)">💞 أسئلة القرب العميق</button>
+    </div>
+
+    <div class="card-box" style="text-align:center;">
+      <div id="ice-card-text" style="min-height:130px; display:flex; align-items:center; justify-content:center; font-size:1.12rem; font-weight:800; line-height:1.65; padding:12px;"></div>
+      <button class="btn-primary dual" onclick="nextIceCard()">🃏 البطاقة التالية</button>
+    </div>
+  </div>
+
+  <!-- ==================== 11. LOVE COUPONS ==================== -->
+  <div id="sec-coupons" class="section">
+    <div class="section-header">
+      <button class="btn-icon" onclick="navTo('sec-home')">← الرئيسية</button>
+      <h3>🎟️ بوكس قسائم الحب</h3>
+      <button class="btn-icon" onclick="resetCoupons()">🔄 تجديد الكل</button>
+    </div>
+
+    <div class="card-box">
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="text" id="new-coupon-in" class="input-field" style="margin-bottom:0;" placeholder="اكتب قسيمة حب خاصة بكما...">
+        <button class="btn-icon accent" onclick="addCustomCoupon()">➕ إنشاء</button>
+      </div>
+      <div id="coupons-list"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="navTo('sec-home')"><span class="ico">🏠</span>الرئيسية</button>
+  <button class="nav-item" onclick="navTo('sec-positions')"><span class="ico">🧘‍♀️</span>الوضعيات 3D</button>
+  <button class="nav-item" onclick="navTo('sec-board')"><span class="ico">🗺️</span>الرحلة</button>
+  <button class="nav-item" onclick="navTo('sec-tod')"><span class="ico">🃏</span>صراحة وجرأة</button>
+  <button class="nav-item" onclick="openModal('settings-modal')"><span class="ico">⚙️</span>الإعدادات</button>
+</nav>
+
+<!-- 3D FULLSCREEN ZOOM MODAL -->
+<div id="zoom-modal" class="modal-overlay" onclick="if(event.target===this) closeZoom3D()">
+  <div class="modal-box" style="text-align:center; max-width:560px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h3 id="zoom-title" style="color:var(--gold); font-size:1rem;"></h3>
+      <button class="btn-icon" onclick="closeZoom3D()">✕</button>
+    </div>
+    <div class="stage-3d-wrap">
+      <canvas id="canvas-3d-zoom" style="height:360px;"></canvas>
+    </div>
+    <div class="legend-3d">
+      <span><i class="dot-m"></i> <span class="p1-name">الزوج</span> (أزرق)</span>
+      <span><i class="dot-f"></i> <span class="p2-name">الزوجة</span> (وردي)</span>
+    </div>
+    <button class="btn-primary" onclick="closeZoom3D()">إغلاق التكبير</button>
+  </div>
+</div>
+
+<!-- SETTINGS & PRIVACY MODAL -->
+<div id="settings-modal" class="modal-overlay" onclick="if(event.target===this) closeModal('settings-modal')">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 style="color:var(--gold);">⚙️ إعدادات بوكس السعادة والخصوصية</h3>
+      <button class="btn-icon" onclick="closeModal('settings-modal')">✕</button>
+    </div>
+
+    <label style="font-size:0.8rem; color:var(--blue); font-weight:800;">اسم الشريك الأول (الأزرق):</label>
+    <input type="text" id="set-p1" class="input-field" value="الزوج">
+
+    <label style="font-size:0.8rem; color:var(--pink); font-weight:800;">اسم الشريك الثاني (الوردي):</label>
+    <input type="text" id="set-p2" class="input-field" value="الزوجة">
+
+    <button class="btn-primary dual" onclick="savePartnerNames()">💾 حفظ الأسماء</button>
+
+    <div class="step-box" style="margin-top:14px;">
+      <strong style="color:var(--gold);">🔒 القفل السري للتطبيق (4 أرقام):</strong>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin:4px 0 8px;">احمِ خصوصيتكما برمز سري يُطلب عند فتح التطبيق على الهاتف.</p>
+      <input type="password" inputmode="numeric" maxlength="4" id="set-pin-in" class="input-field" placeholder="أدخل 4 أرقام لتفعيل القفل">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn-secondary" style="margin-top:0; border-color:var(--green);" onclick="savePin()">🔒 تفعيل القفل</button>
+        <button class="btn-secondary" style="margin-top:0; border-color:var(--pink);" onclick="removePin()">🔓 إلغاء القفل</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTALL / DOWNLOAD MODAL -->
+<div id="install-modal" class="modal-overlay" onclick="if(event.target===this) closeModal('install-modal')">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div id="modal-logo"></div>
+        <h3 style="color:var(--gold); font-size:1rem;">تثبيت "بوكس السعادة" على الهاتف</h3>
+      </div>
+      <button class="btn-icon" onclick="closeModal('install-modal')">✕</button>
+    </div>
+
+    <button id="btn-pwa-install" class="btn-primary dual" style="display:none; margin-bottom:10px;" onclick="triggerPWAInstall()">📲 تثبيت التطبيق مباشرة الآن</button>
+
+    <div class="step-box">
+      <strong style="color:var(--blue);">📱 هواتف أندرويد (Android):</strong><br>
+      1. اضغط <b>"⬇️ تنزيل التطبيق للعمل بدون إنترنت"</b> بالأسفل.<br>
+      2. افتح <b>مدير الملفات</b> &larr; مجلد <b>التنزيلات (Downloads)</b>.<br>
+      3. اضغط مطولاً على <code>Box_AlSaada.html</code> &larr; <b>(⋮)</b> &larr; <b>إضافة إلى الشاشة الرئيسية</b> (أو افتحه في Chrome).
+    </div>
+
+    <div class="step-box">
+      <strong style="color:var(--pink);">🍎 هواتف آيفون (iPhone):</strong><br>
+      1. إذا فتحته من رابط في <b>Safari</b>: اضغط زر المشاركة <b>(⬆️)</b> &larr; <b>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</b>.<br>
+      2. أو نزّل الملف واحفظه في تطبيق <b>الملفات (Files)</b> لفتحه في أي وقت بدون إنترنت.
+    </div>
+
+    <button class="btn-primary" onclick="downloadAppFile()">⬇️ تنزيل التطبيق للعمل بدون إنترنت (Box_AlSaada.html)</button>
+    <button class="btn-secondary" onclick="copyAppCode()">📋 نسخ كود التطبيق الكامل</button>
+    <button class="btn-secondary" style="border-color:var(--green); color:#6ee7b7;" onclick="shareApp()">📤 مشاركة التطبيق مع الشريك</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================================
+   1. SPLIT LOGO (HALF BLUE / HALF PINK) & PWA MANIFEST GENERATOR
+   ========================================================================= */
+function getSplitLogoSVG(size = 42) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="lgBlue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0284c7"/>
+      </linearGradient>
+      <linearGradient id="lgPink" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#ff2a6d"/>
+      </linearGradient>
+      <linearGradient id="lgGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/>
+      </linearGradient>
+      <clipPath id="clipL"><rect x="0" y="0" width="50" height="100"/></clipPath>
+      <clipPath id="clipR"><rect x="50" y="0" width="50" height="100"/></clipPath>
+    </defs>
+    <!-- Rounded Box Base Split -->
+    <rect x="6" y="18" width="88" height="76" rx="20" fill="url(#lgBlue)" clip-path="url(#clipL)"/>
+    <rect x="6" y="18" width="88" height="76" rx="20" fill="url(#lgPink)" clip-path="url(#clipR)"/>
+    <!-- Lid Split -->
+    <rect x="2" y="14" width="96" height="20" rx="9" fill="#0ea5e9" clip-path="url(#clipL)"/>
+    <rect x="2" y="14" width="96" height="20" rx="9" fill="#f43f5e" clip-path="url(#clipR)"/>
+    <!-- Center Gold Ribbon -->
+    <rect x="46" y="14" width="8" height="80" fill="url(#lgGold)"/>
+    <rect x="6" y="49" width="88" height="7" fill="url(#lgGold)" opacity="0.85"/>
+    <!-- Gold Bow / Heart Top -->
+    <path d="M50 18 C38 2, 22 6, 30 18 C36 22, 46 20, 50 18 Z" fill="url(#lgGold)"/>
+    <path d="M50 18 C62 2, 78 6, 70 18 C64 22, 54 20, 50 18 Z" fill="url(#lgGold)"/>
+    <!-- Center White/Gold Heart Emblem -->
+    <path d="M50 67 C50 67, 33 56, 33 45 C33 38, 39 35, 45 38 C48 40, 50 43, 50 43 C50 43, 52 40, 55 38 C61 35, 67 38, 67 45 C67 56, 50 67, 50 67 Z" fill="#fff" opacity="0.95"/>
+    <!-- Sparkle -->
+    <path d="M82 6 L84 11 L89 13 L84 15 L82 20 L80 15 L75 13 L80 11 Z" fill="#fde68a"/>
+  </svg>`;
+}
+
+function setupPWAIconsAndManifest() {
+  try {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 512;
+    const ctx = c.getContext('2d');
+    // Dark velvet background
+    ctx.fillStyle = '#0b0614';
+    ctx.fillRect(0, 0, 512, 512);
+    // Left half blue
+    const gL = ctx.createLinearGradient(0, 80, 0, 460);
+    gL.addColorStop(0, '#38bdf8'); gL.addColorStop(1, '#0284c7');
+    ctx.fillStyle = gL;
+    ctx.beginPath(); ctx.roundRect(56, 110, 200, 340, [60, 0, 0, 60]); ctx.fill();
+    // Right half pink
+    const gR = ctx.createLinearGradient(0, 80, 0, 460);
+    gR.addColorStop(0, '#fb7185'); gR.addColorStop(1, '#ff2a6d');
+    ctx.fillStyle = gR;
+    ctx.beginPath(); ctx.roundRect(256, 110, 200, 340, [0, 60, 60, 0]); ctx.fill();
+    // Gold vertical & horizontal ribbon
+    ctx.fillStyle = '#f5b041';
+    ctx.fillRect(236, 110, 40, 340);
+    ctx.fillRect(56, 260, 400, 34);
+    // Heart center
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(256, 335);
+    ctx.bezierCurveTo(170, 275, 175, 195, 225, 205);
+    ctx.bezierCurveTo(245, 210, 256, 228, 256, 228);
+    ctx.bezierCurveTo(256, 228, 267, 210, 287, 205);
+    ctx.bezierCurveTo(337, 195, 342, 275, 256, 335);
+    ctx.fill();
+
+    const iconUrl = c.toDataURL('image/png');
+    const setLink = (rel, href) => {
+      let l = document.querySelector(`link[rel="${rel}"]`);
+      if (!l) { l = document.createElement('link'); l.rel = rel; document.head.appendChild(l); }
+      l.href = href;
+    };
+    setLink('icon', iconUrl);
+    setLink('apple-touch-icon', iconUrl);
+
+    const manifest = {
+      name: "بوكس السعادة",
+      short_name: "بوكس السعادة",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#0b0614",
+      theme_color: "#0b0614",
+      icons: [{ src: iconUrl, sizes: "512x512", type: "image/png" }]
+    };
+    const mBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    setLink('manifest', URL.createObjectURL(mBlob));
+  } catch (e) {}
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById('btn-pwa-install');
+  if (btn) btn.style.display = 'block';
+});
+function triggerPWAInstall() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+}
+
+/* =========================================================================
+   2. WEB AUDIO API SOUND EFFECTS
+   ========================================================================= */
+let soundEnabled = true;
+let audioCtx = null;
+function initAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+function playTone(freq, dur = 0.08, type = 'sine', vol = 0.08) {
+  if (!soundEnabled) return;
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+const SFX = {
+  click: () => playTone(520, 0.05, 'sine', 0.06),
+  tick: () => playTone(740, 0.03, 'triangle', 0.05),
+  dice: () => { playTone(320, 0.06, 'square', 0.04); setTimeout(()=>playTone(460, 0.07, 'square', 0.04), 70); },
+  chime: () => { playTone(523, 0.18, 'sine', 0.09); setTimeout(()=>playTone(659, 0.2, 'sine', 0.09), 150); setTimeout(()=>playTone(784, 0.35, 'sine', 0.1), 300); }
+};
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+  if (soundEnabled) SFX.click();
+}
+
+/* =========================================================================
+   3. GLOBAL STATE, PRIVACY & PERSONALIZATION
+   ========================================================================= */
+let currentLevel = 0; // 0..3
+let p1Name = localStorage.getItem('bs_p1') || 'الزوج';
+let p2Name = localStorage.getItem('bs_p2') || 'الزوجة';
+let savedPin = localStorage.getItem('bs_pin') || '';
+let pinEntry = '';
+
+function applyPartnerNames() {
+  document.querySelectorAll('.p1-name').forEach(el => el.textContent = p1Name);
+  document.querySelectorAll('.p2-name').forEach(el => el.textContent = p2Name);
+  document.getElementById('set-p1').value = p1Name;
+  document.getElementById('set-p2').value = p2Name;
+}
+function savePartnerNames() {
+  p1Name = document.getElementById('set-p1').value.trim() || 'الزوج';
+  p2Name = document.getElementById('set-p2').value.trim() || 'الزوجة';
+  localStorage.setItem('bs_p1', p1Name);
+  localStorage.setItem('bs_p2', p2Name);
+  applyPartnerNames();
+  updateBoardUI();
+  updateMassageUI();
+  closeModal('settings-modal');
+  showToast('✅ تم حفظ أسماء الشريكين!');
+}
+function savePin() {
+  const val = document.getElementById('set-pin-in').value.trim();
+  if (!/^\d{4}$/.test(val)) { showToast('⚠️ أدخل 4 أرقام فقط'); return; }
+  savedPin = val;
+  localStorage.setItem('bs_pin', val);
+  document.getElementById('set-pin-in').value = '';
+  showToast('🔒 تم تفعيل القفل السري بنجاح!');
+}
+function removePin() {
+  savedPin = '';
+  localStorage.removeItem('bs_pin');
+  showToast('🔓 تم إلغاء القفل السري');
+}
+function pinPress(d) {
+  SFX.click();
+  if (pinEntry.length >= 4) return;
+  pinEntry += d;
+  updatePinDots();
+  if (pinEntry.length === 4) {
+    if (pinEntry === savedPin) {
+      SFX.chime();
+      document.getElementById('pin-screen').classList.remove('active');
+      pinEntry = '';
+    } else {
+      document.getElementById('pin-msg').textContent = '❌ الرمز غير صحيح، حاول مجدداً';
+      setTimeout(() => { pinEntry = ''; updatePinDots(); }, 400);
+    }
+  }
+}
+function pinClear() { pinEntry = ''; updatePinDots(); }
+function pinBack() { pinEntry = pinEntry.slice(0, -1); updatePinDots(); }
+function updatePinDots() {
+  for (let i = 0; i < 4; i++) {
+    document.getElementById('pd' + i).classList.toggle('filled', i < pinEntry.length);
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => t.style.display = 'none', 3000);
+}
+function toggleCamo() {
+  SFX.click();
+  document.getElementById('camo-screen').classList.toggle('active');
+}
+function openModal(id) { SFX.click(); document.getElementById(id).classList.add('open'); }
+function closeModal(id) { SFX.click(); document.getElementById(id).classList.remove('open'); }
+
+function navTo(secId) {
+  SFX.click();
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(secId).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const map = { 'sec-home': 0, 'sec-positions': 1, 'sec-board': 2, 'sec-tod': 3 };
+  if (map[secId] !== undefined) document.querySelectorAll('.nav-item')[map[secId]].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (secId === 'sec-positions') resize3DCanvas();
+  if (secId === 'sec-scratch') setTimeout(initScratchCanvas, 60);
+  if (secId === 'sec-wheel') drawWheel();
+}
+
+function setLevel(lvl, btn) {
+  SFX.click();
+  currentLevel = lvl;
+  document.querySelectorAll('.int-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const names = ['رومانسي', 'مشوق', 'جريء', 'قمة الشغف'];
+  document.getElementById('tod-lvl-lbl').textContent = names[lvl];
+}
+
+/* =========================================================================
+   4. REALISTIC INTERACTIVE 3D HTML5 CANVAS MANNEQUIN ENGINE
+   ========================================================================= */
+const cam = { yaw: 0.45, pitch: 0.28, zoom: 1.0, autoOrbit: false, motion: true };
+let activePoseKey = 'missionary';
+let animTime = 0;
+let isZoomModalOpen = false;
+
+// 3D Vector Helpers
+function rotY(p, a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return [p[0]*c + p[2]*s, p[1], -p[0]*s + p[2]*c];
+}
+function rotX(p, a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return [p[0], p[1]*c - p[2]*s, p[1]*s + p[2]*c];
+}
+function project3D(p, w, h) {
+  let v = rotY(p, cam.yaw);
+  v = rotX(v, cam.pitch);
+  const dist = 520 / cam.zoom;
+  const z = v[2] + dist;
+  const scale = 420 / Math.max(80, z);
+  return { x: w/2 + v[0]*scale, y: h/2 + 28 - v[1]*scale, z: z, s: scale };
+}
+
+// Anatomical 3D Pose Library (18 distinct sculpted 3D skeletal templates)
+// Coordinates: X (left/right), Y (up from floor=0), Z (front/back)
+function getPoseData(key, t) {
+  const osc = cam.motion ? Math.sin(t * 2.8) : 0;
+  const osc2 = cam.motion ? Math.cos(t * 2.8) : 0;
+
+  // Helper to build a figure from joint coordinates
+  const fig = (pelvis, chest, head, lSh, lElb, lHnd, rSh, rElb, rHnd, lHip, lKnee, lFt, rHip, rKnee, rFt, faceDir) =>
+    ({ pelvis, chest, head, lSh, lElb, lHnd, rSh, rElb, rHnd, lHip, lKnee, lFt, rHip, rKnee, rFt, faceDir });
+
+  switch (key) {
+    case 'missionary':
+      return {
+        prop: 'bed',
+        f: fig([10,18,0], [-45,20,0], [-74,23,0], [-42,20,-17], [-20,24,-24], [5,34,-14], [-42,20,17], [-20,24,24], [5,34,14],
+               [14,18,-12], [55,44,-22], [88,18,-18], [14,18,12], [55,44,22], [88,18,18], [0,1,0]),
+        m: fig([26+osc*5,34,0], [-25+osc*4,52,0], [-56+osc*4,58,0], [-22+osc*4,50,-20], [-20,32,-26], [-22,18,-24], [-22+osc*4,50,20], [-20,32,26], [-22,18,24],
+               [30+osc*5,32,-13], [78,22,-16], [116,18,-14], [30+osc*5,32,13], [78,22,16], [116,18,14], [0,-1,0])
+      };
+    case 'cowgirl':
+      return {
+        prop: 'bed',
+        m: fig([12,18,0], [-45,20,0], [-76,24,0], [-42,20,-20], [-15,24,-24], [8,42,-16], [-42,20,20], [-15,24,24], [8,42,16],
+               [16,18,-13], [68,18,-14], [112,18,-14], [16,18,13], [68,18,14], [112,18,14], [0,1,0]),
+        f: fig([14,38+osc*6,0], [8,92+osc*6,0], [4,122+osc*6,0], [8,88+osc*6,-17], [-12,62,-20], [-32,30,-16], [8,88+osc*6,17], [-12,62,20], [-32,30,16],
+               [14,36+osc*6,-15], [34,20,-26], [62,18,-22], [14,36+osc*6,15], [34,20,26], [62,18,22], [-1,0,0])
+      };
+    case 'rev_cowgirl':
+      return {
+        prop: 'bed',
+        m: fig([12,18,0], [-45,20,0], [-76,24,0], [-42,20,-20], [-15,22,-22], [12,36,-16], [-42,20,20], [-15,22,22], [12,36,16],
+               [16,18,-13], [68,18,-14], [112,18,-14], [16,18,13], [68,18,14], [112,18,14], [0,1,0]),
+        f: fig([18,38+osc*6,0], [28,90+osc*6,0], [34,120+osc*6,0], [28,86+osc*6,-17], [46,56,-20], [64,26,-16], [28,86+osc*6,17], [46,56,20], [64,26,16],
+               [18,36+osc*6,-15], [-2,20,-26], [-28,18,-22], [18,36+osc*6,15], [-2,20,26], [-28,18,22], [1,0,0])
+      };
+    case 'doggy':
+      return {
+        prop: 'bed',
+        f: fig([-18,52,0], [35,54,0], [65,58,0], [35,52,-16], [38,34,-18], [40,18,-18], [35,52,16], [38,34,18], [40,18,18],
+               [-18,50,-13], [-16,18,-15], [-52,18,-15], [-18,50,13], [-16,18,15], [-52,18,15], [1,0,0]),
+        m: fig([-46+osc*6,56,0], [-36+osc*5,104,0], [-28+osc*5,134,0], [-34+osc*5,98,-20], [-16,74,-20], [-16,54,-16], [-34+osc*5,98,20], [-16,74,20], [-16,54,16],
+               [-46+osc*6,54,-14], [-52,18,-16], [-88,18,-16], [-46+osc*6,54,14], [-52,18,16], [-88,18,16], [1,0,0])
+      };
+    case 'prone':
+      return {
+        prop: 'pillow_bed',
+        f: fig([10,24,0], [-45,18,0], [-74,20,0], [-45,18,-17], [-68,18,-22], [-86,18,-14], [-45,18,17], [-68,18,22], [-86,18,14],
+               [14,22,-12], [62,18,-12], [104,18,-12], [14,22,12], [62,18,12], [104,18,12], [0,-1,0]),
+        m: fig([24+osc*5,36,0], [-28+osc*4,42,0], [-58+osc*4,46,0], [-28+osc*4,40,-20], [-32,26,-26], [-38,18,-24], [-28+osc*4,40,20], [-32,26,26], [-38,18,24],
+               [26+osc*5,34,-14], [74,24,-16], [114,18,-16], [26+osc*5,34,14], [74,24,16], [114,18,16], [0,-1,0])
+      };
+    case 'spooning':
+      return {
+        prop: 'bed',
+        f: fig([12,24,12], [-42,24,12], [-72,26,12], [-40,34,12], [-22,30,26], [-10,24,22], [-40,16,12], [-22,16,24], [-10,16,22],
+               [14,32,12], [58,34,28], [90,22,16], [14,16,12], [58,18,26], [90,18,14], [0,0,1]),
+        m: fig([6+osc*4,26,-12], [-48+osc*4,26,-12], [-78+osc*4,28,-12], [-46+osc*4,38,-10], [-24,38,8], [-6,30,14], [-46+osc*4,16,-12], [-24,16,4], [-10,18,8],
+               [8+osc*4,34,-12], [52,32,8], [86,20,-4], [8+osc*4,16,-12], [52,18,6], [86,18,-6], [0,0,1])
+      };
+    case 'lotus':
+      return {
+        prop: 'bed',
+        m: fig([-18,22,0], [-20,76,0], [-20,108,0], [-20,72,-20], [4,58,-22], [22,52,-14], [-20,72,20], [4,58,22], [22,52,14],
+               [-16,20,-15], [18,20,-34], [38,18,-6], [-16,20,15], [18,20,34], [38,18,6], [1,0,0]),
+        f: fig([14+osc*3,30+osc2*3,0], [20+osc*3,80+osc2*3,0], [18+osc*3,110+osc2*3,0], [18+osc*3,76,-16], [-4,82,-18], [-18,86,-10], [18+osc*3,76,16], [-4,82,18], [-18,86,10],
+               [14,28,-14], [-12,26,-26], [-32,22,-10], [14,28,14], [-12,26,26], [-32,22,10], [-1,0,0])
+      };
+    case 'chair':
+      return {
+        prop: 'chair',
+        m: fig([-12,52,0], [-16,106,0], [-14,136,0], [-16,102,-20], [8,84,-22], [24,78,-14], [-16,102,20], [8,84,22], [24,78,14],
+               [-8,50,-14], [34,50,-16], [36,6,-16], [-8,50,14], [34,50,16], [36,6,16], [1,0,0]),
+        f: fig([18,62+osc*5,0], [24,112+osc*5,0], [20,142+osc*5,0], [22,108+osc*5,-16], [0,114,-18], [-14,116,-10], [22,108+osc*5,16], [0,114,18], [-14,116,10],
+               [18,60+osc*5,-14], [-8,54,-24], [-12,18,-22], [18,60+osc*5,14], [-8,54,24], [-12,18,22], [-1,0,0])
+      };
+    case 'standing':
+      return {
+        prop: 'wall',
+        f: fig([38,88+osc*4,0], [42,140+osc*4,0], [40,170+osc*4,0], [40,136,-16], [16,144,-18], [-4,148,-12], [40,136,16], [16,144,18], [-4,148,12],
+               [38,86,-13], [40,46,-14], [42,6,-14], [38,86,13], [10,88,22], [-8,66,18], [-1,0,0]),
+        m: fig([4+osc*4,90,0], [2+osc*4,144,0], [4+osc*4,175,0], [2+osc*4,140,-20], [20,110,-22], [36,92,-14], [2+osc*4,140,20], [20,110,22], [36,92,14],
+               [4+osc*4,88,-14], [2,46,-15], [0,6,-15], [4+osc*4,88,14], [2,46,15], [0,6,15], [1,0,0])
+      };
+    case 'standing_rear':
+      return {
+        prop: 'table',
+        f: fig([-12,86,0], [38,94,0], [68,98,0], [38,92,-16], [42,76,-18], [52,66,-18], [38,92,16], [42,76,18], [52,66,18],
+               [-12,84,-13], [-12,44,-14], [-12,6,-14], [-12,84,13], [-12,44,14], [-12,6,14], [1,0,0]),
+        m: fig([-42+osc*5,90,0], [-36+osc*5,142,0], [-30+osc*5,172,0], [-36+osc*5,138,-20], [-20,110,-20], [-10,88,-16], [-36+osc*5,138,20], [-20,110,20], [-10,88,16],
+               [-42+osc*5,88,-14], [-44,46,-15], [-46,6,-15], [-42+osc*5,88,14], [-44,46,15], [-46,6,15], [1,0,0])
+      };
+    case 'edge_bed':
+      return {
+        prop: 'edge',
+        f: fig([28,62,0], [-28,64,0], [-58,68,0], [-26,64,-17], [-4,68,-22], [18,74,-16], [-26,64,17], [-4,68,22], [18,74,16],
+               [30,62,-13], [48,96,-18], [62,126,-16], [30,62,13], [48,96,18], [62,126,16], [0,1,0]),
+        m: fig([62+osc*5,84,0], [58+osc*5,136,0], [52+osc*5,166,0], [58+osc*5,132,-20], [42,102,-20], [34,76,-16], [58+osc*5,132,20], [42,102,20], [34,76,16],
+               [62+osc*5,82,-14], [64,44,-15], [66,6,-15], [62+osc*5,82,14], [64,44,15], [66,6,15], [-1,0,0])
+      };
+    case 'bridge':
+      return {
+        prop: 'bed',
+        f: fig([14,56,0], [-42,26,0], [-72,22,0], [-40,26,-17], [-12,20,-22], [16,18,-20], [-40,26,17], [-12,20,22], [16,18,20],
+               [16,54,-13], [46,52,-18], [52,18,-18], [16,54,13], [46,52,18], [52,18,18], [0,1,0]),
+        m: fig([48+osc*5,54,0], [42+osc*5,104,0], [34+osc*5,134,0], [42+osc*5,100,-20], [26,76,-20], [16,58,-16], [42+osc*5,100,20], [26,76,20], [16,58,16],
+               [48+osc*5,52,-14], [54,18,-16], [90,18,-16], [48+osc*5,52,14], [54,18,16], [90,18,16], [-1,0,0])
+      };
+    case 'scissors':
+      return {
+        prop: 'bed',
+        f: fig([0,18,8], [-52,20,18], [-82,24,22], [-50,20,2], [-28,22,-4], [-10,22,2], [-50,20,34], [-28,22,38], [-10,22,32],
+               [4,18,-4], [48,26,-20], [88,18,-28], [4,18,20], [48,24,36], [88,18,42], [0,1,0]),
+        m: fig([14+osc*4,22,-8], [66+osc*4,24,-18], [96+osc*4,28,-22], [64+osc*4,24,-34], [42,26,-38], [22,24,-30], [64+osc*4,24,-2], [42,26,6], [22,24,0],
+               [10+osc*4,22,4], [-34,30,18], [-74,20,28], [10+osc*4,22,-20], [-34,26,-34], [-74,20,-40], [0,1,0])
+      };
+    case 'anvil':
+      return {
+        prop: 'pillow_bed',
+        f: fig([12,26,0], [-42,20,0], [-72,22,0], [-40,20,-17], [-18,26,-24], [2,38,-18], [-40,20,17], [-18,26,24], [2,38,18],
+               [14,26,-12], [16,74,-14], [12,118,-14], [14,26,12], [16,74,14], [12,118,14], [0,1,0]),
+        m: fig([38+osc*5,36,0], [22+osc*5,84,0], [10+osc*5,112,0], [22+osc*5,80,-20], [12,56,-22], [8,32,-18], [22+osc*5,80,20], [12,56,22], [8,32,18],
+               [38+osc*5,34,-14], [74,20,-16], [112,18,-16], [38+osc*5,34,14], [74,20,16], [112,18,16], [-1,0,0])
+      };
+    case 'wheelbarrow':
+      return {
+        prop: 'bed',
+        f: fig([-10,66,0], [42,48,0], [72,44,0], [42,46,-16], [46,32,-18], [50,18,-18], [42,46,16], [46,32,18], [50,18,18],
+               [-10,64,-13], [-42,62,-22], [-72,56,-20], [-10,64,13], [-42,62,22], [-72,56,20], [1,0,0]),
+        m: fig([-42+osc*5,76,0], [-38+osc*5,128,0], [-32+osc*5,158,0], [-38+osc*5,124,-20], [-24,94,-22], [-14,68,-16], [-38+osc*5,124,20], [-24,94,22], [-14,68,16],
+               [-42+osc*5,74,-14], [-44,40,-15], [-46,12,-15], [-42+osc*5,74,14], [-44,40,15], [-46,12,15], [1,0,0])
+      };
+    case 'sixtynine':
+    default:
+      return {
+        prop: 'bed',
+        m: fig([26,18,0], [-30,20,0], [-60,24,0], [-28,20,-20], [-4,28,-22], [18,40,-16], [-28,20,20], [-4,28,22], [18,40,16],
+               [28,18,-13], [72,18,-14], [110,18,-14], [28,18,13], [72,18,14], [110,18,14], [0,1,0]),
+        f: fig([-36+osc*3,42,0], [20+osc*3,46,0], [50+osc*3,44,0], [18+osc*3,44,-16], [26,28,-20], [28,18,-18], [18+osc*3,44,16], [26,28,20], [28,18,18],
+               [-38+osc*3,40,-13], [-58,20,-18], [-88,18,-16], [-38+osc*3,40,13], [-58,20,18], [-88,18,16], [0,-1,0])
+      };
+  }
+}
+
+function draw3DScene(canvas) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const pose = getPoseData(activePoseKey, animTime);
+  const drawList = [];
+
+  // 1. 3D Floor Grid & Props
+  const addQuad = (pts, fill, stroke) => {
+    const p = pts.map(pt => project3D(pt, w, h));
+    const avgZ = p.reduce((a, b) => a + b.z, 0) / p.length;
+    drawList.push({
+      z: avgZ + 40, // behind figures
+      draw: () => {
+        ctx.beginPath();
+        ctx.moveTo(p[0].x, p[0].y);
+        for (let i = 1; i < p.length; i++) ctx.lineTo(p[i].x, p[i].y);
+        ctx.closePath();
+        ctx.fillStyle = fill; ctx.fill();
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+      }
+    });
+  };
+
+  if (pose.prop === 'bed' || pose.prop === 'pillow_bed') {
+    addQuad([[-135, 10, -70], [135, 10, -70], [135, 10, 70], [-135, 10, 70]], 'rgba(42, 22, 74, 0.85)', 'rgba(245,176,65,0.3)');
+    addQuad([[-135, 0, 70], [135, 0, 70], [135, 10, 70], [-135, 10, 70]], 'rgba(22, 10, 40, 0.9)', 'rgba(255,255,255,0.1)');
+    if (pose.prop === 'pillow_bed') {
+      addQuad([[-10, 11, -28], [32, 11, -28], [32, 18, 28], [-10, 18, 28]], 'rgba(245, 176, 65, 0.25)', 'rgba(245,176,65,0.5)');
+    }
+  } else if (pose.prop === 'chair') {
+    addQuad([[-42, 42, -32], [28, 42, -32], [28, 42, 32], [-42, 42, 32]], 'rgba(56, 30, 92, 0.85)', 'rgba(245,176,65,0.35)');
+    addQuad([[-42, 42, -32], [-42, 115, -32], [-42, 115, 32], [-42, 42, 32]], 'rgba(46, 22, 82, 0.85)', 'rgba(245,176,65,0.35)');
+  } else if (pose.prop === 'wall') {
+    addQuad([[58, 0, -70], [58, 190, -70], [58, 190, 70], [58, 0, 70]], 'rgba(42, 22, 74, 0.65)', 'rgba(245,176,65,0.3)');
+  } else if (pose.prop === 'table') {
+    addQuad([[45, 62, -55], [110, 62, -55], [110, 62, 55], [45, 62, 55]], 'rgba(56, 30, 92, 0.85)', 'rgba(245,176,65,0.35)');
+  } else if (pose.prop === 'edge') {
+    addQuad([[-120, 52, -65], [40, 52, -65], [40, 52, 65], [-120, 52, 65]], 'rgba(42, 22, 74, 0.88)', 'rgba(245,176,65,0.35)');
+    addQuad([[40, 0, -65], [40, 52, -65], [40, 52, 65], [40, 0, 65]], 'rgba(22, 10, 40, 0.9)', 'rgba(255,255,255,0.12)');
+  }
+
+  // 2. Sculpted 3D Capsule & Sphere Primitives
+  const addSphere = (pt, r, palette, isHead = false, faceDir = null, isFemale = false) => {
+    const p = project3D(pt, w, h);
+    const rad = Math.max(2, r * p.s);
+    drawList.push({
+      z: p.z,
+      draw: () => {
+        const g = ctx.createRadialGradient(p.x - rad*0.32, p.y - rad*0.32, rad*0.08, p.x, p.y, rad);
+        g.addColorStop(0, palette.hi);
+        g.addColorStop(0.5, palette.mid);
+        g.addColorStop(1, palette.lo);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        ctx.fillStyle = g;
+        ctx.fill();
+        if (isHead && faceDir) {
+          // Hair bun for female mannequin
+          if (isFemale) {
+            const bunPt = [pt[0] - faceDir[0]*14, pt[1] + 5 - faceDir[1]*8, pt[2] - faceDir[2]*14];
+            const bp = project3D(bunPt, w, h);
+            ctx.beginPath();
+            ctx.arc(bp.x, bp.y, rad * 0.48, 0, Math.PI * 2);
+            ctx.fillStyle = palette.lo;
+            ctx.fill();
+          }
+          // Subtle directional nose/chin highlight cue
+          const nosePt = [pt[0] + faceDir[0]*12, pt[1] + faceDir[1]*8, pt[2] + faceDir[2]*12];
+          const np = project3D(nosePt, w, h);
+          ctx.beginPath();
+          ctx.arc(np.x, np.y, rad * 0.2, 0, Math.PI * 2);
+          ctx.fillStyle = palette.hi;
+          ctx.fill();
+        }
+      }
+    });
+  };
+
+  const addCapsule = (p1, p2, r1, r2, palette) => {
+    const a = project3D(p1, w, h);
+    const b = project3D(p2, w, h);
+    const avgZ = (a.z + b.z) / 2;
+    const width = ((r1 + r2) / 2) * ((a.s + b.s) / 2) * 2;
+    drawList.push({
+      z: avgZ,
+      draw: () => {
+        const g = ctx.createLinearGradient(a.x, a.y - width/2, b.x, b.y + width/2);
+        g.addColorStop(0, palette.hi);
+        g.addColorStop(0.5, palette.mid);
+        g.addColorStop(1, palette.lo);
+        ctx.strokeStyle = g;
+        ctx.lineWidth = Math.max(3, width);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    });
+  };
+
+  const addMannequin = (f, palette, isFemale) => {
+    const torsoW = isFemale ? 11.5 : 14.5;
+    const pelvisW = isFemale ? 13.5 : 12.5;
+    // Torso & Pelvis
+    addCapsule(f.pelvis, f.chest, pelvisW, torsoW, palette);
+    addSphere(f.pelvis, pelvisW, palette);
+    addSphere(f.chest, torsoW * 0.95, palette);
+    // Neck & Head
+    addCapsule(f.chest, f.head, 5.5, 5.5, palette);
+    addSphere(f.head, isFemale ? 13 : 14, palette, true, f.faceDir, isFemale);
+    // Arms
+    addCapsule(f.lSh, f.lElb, 6, 5, palette);
+    addCapsule(f.lElb, f.lHnd, 5, 4, palette);
+    addSphere(f.lElb, 4.8, palette);
+    addCapsule(f.rSh, f.rElb, 6, 5, palette);
+    addCapsule(f.rElb, f.rHnd, 5, 4, palette);
+    addSphere(f.rElb, 4.8, palette);
+    // Legs
+    addCapsule(f.lHip, f.lKnee, 8.5, 6.5, palette);
+    addCapsule(f.lKnee, f.lFt, 6.2, 4.5, palette);
+    addSphere(f.lKnee, 6.2, palette);
+    addCapsule(f.rHip, f.rKnee, 8.5, 6.5, palette);
+    addCapsule(f.rKnee, f.rFt, 6.2, 4.5, palette);
+    addSphere(f.rKnee, 6.2, palette);
+  };
+
+  const palM = { hi: '#bae6fd', mid: '#0284c7', lo: '#0c4a6e' };
+  const palF = { hi: '#fecdd3', mid: '#f43f5e', lo: '#881337' };
+
+  addMannequin(pose.m, palM, false);
+  addMannequin(pose.f, palF, true);
+
+  // Depth sort (Painter's algorithm: farthest first)
+  drawList.sort((a, b) => b.z - a.z);
+  for (let i = 0; i < drawList.length; i++) drawList[i].draw();
+}
+
+function resize3DCanvas() {
+  const c = document.getElementById('canvas-3d');
+  if (c && c.parentElement) {
+    c.width = c.parentElement.clientWidth || 340;
+    c.height = 270;
+  }
+  const cz = document.getElementById('canvas-3d-zoom');
+  if (cz && cz.parentElement && isZoomModalOpen) {
+    cz.width = cz.parentElement.clientWidth || 340;
+    cz.height = 360;
+  }
+}
+
+function attachOrbitControls(canvas) {
+  let dragging = false, lx = 0, ly = 0;
+  const start = (x, y) => { dragging = true; lx = x; ly = y; cam.autoOrbit = false; document.getElementById('btn-orbit').classList.remove('active'); };
+  const move = (x, y) => {
+    if (!dragging) return;
+    cam.yaw += (x - lx) * 0.012;
+    cam.pitch = Math.max(-0.2, Math.min(1.35, cam.pitch + (y - ly) * 0.01));
+    lx = x; ly = y;
+  };
+  const end = () => { dragging = false; };
+  canvas.addEventListener('mousedown', e => start(e.clientX, e.clientY));
+  window.addEventListener('mousemove', e => move(e.clientX, e.clientY));
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', e => { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  canvas.addEventListener('touchmove', e => { if (e.touches.length === 1) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  canvas.addEventListener('touchend', end);
+}
+
+function setCamPreset(type) {
+  SFX.click();
+  cam.autoOrbit = false;
+  document.getElementById('btn-orbit').classList.remove('active');
+  if (type === 'side') { cam.yaw = 0.05; cam.pitch = 0.2; }
+  if (type === 'front') { cam.yaw = 1.55; cam.pitch = 0.25; }
+  if (type === 'top') { cam.yaw = 0.2; cam.pitch = 1.25; }
+}
+function toggleAutoOrbit() {
+  SFX.click();
+  cam.autoOrbit = !cam.autoOrbit;
+  document.getElementById('btn-orbit').classList.toggle('active', cam.autoOrbit);
+}
+function toggleMotion() {
+  SFX.click();
+  cam.motion = !cam.motion;
+  document.getElementById('btn-motion').classList.toggle('active', cam.motion);
+}
+function zoomCam(delta) {
+  SFX.click();
+  cam.zoom = Math.max(0.65, Math.min(1.6, cam.zoom + delta));
+}
+function openZoom3D() {
+  isZoomModalOpen = true;
+  document.getElementById('zoom-title').textContent = filteredPos[curPosIdx]?.name || '';
+  openModal('zoom-modal');
+  setTimeout(resize3DCanvas, 40);
+}
+function closeZoom3D() {
+  isZoomModalOpen = false;
+  closeModal('zoom-modal');
+}
+
+function animate3DLoop() {
+  animTime += 0.025;
+  if (cam.autoOrbit) cam.yaw += 0.015;
+  if (document.getElementById('sec-positions').classList.contains('active')) {
+    draw3DScene(document.getElementById('canvas-3d'));
+  }
+  if (isZoomModalOpen) {
+    draw3DScene(document.getElementById('canvas-3d-zoom'));
+  }
+  requestAnimationFrame(animate3DLoop);
+}
+
+/* =========================================================================
+   5. 56 POSITIONS ENCYCLOPEDIA DATABASE
+   ========================================================================= */
+const positionsDB = [
+  // 1. رومانسية وتواصل (8)
+  { id:1, name:"1. الكلاسيكية المتقاربة (Missionary)", cat:"رومانسية وتواصل", pose:"missionary", diff:"سهل", int:5, exc:4, how:"تستلقي الزوجة على ظهرها ويعلوها الزوج وجهاً لوجه مع تقارب الصدرين وتشابك الأيدي.", why:"أعلى درجة من التواصل البصري والقبلات العميقة والهمسات الدافئة.", tip:"وضع وسادة صغيرة تحت حوض الزوجة يضاعف التلامس." },
+  { id:2, name:"2. التوافق المحاذي (CAT)", cat:"رومانسية وتواصل", pose:"missionary", diff:"سهل", int:5, exc:5, how:"نفس الكلاسيكية لكن يتحرك الزوج للأعلى قليلاً ليلامس قاعدة جسمه مقدمة حوض الزوجة بضغط إيقاعي.", why:"مصممة خصيصاً لتحفيز المنطقة الحساسة الخارجية للزوجة باستمرار.", tip:"الحركة الانسيابية الصاعدة والهابطة أهم من السرعة." },
+  { id:3, name:"3. المرساة المغلقة (Closed Anchor)", cat:"رومانسية وتواصل", pose:"missionary", diff:"سهل", int:5, exc:4, how:"تضم الزوجة ساقيها معاً بينما يمد الزوج ساقيه خارج ساقيها بعد الالتقاء.", why:"تزيد الشعور بالاحتواء الضيق والتقارب الحسي الكامل.", tip:"مثالية للحظات الهدوء وتبادل القبلات الطويلة." },
+  { id:4, name:"4. الموجة المتصاعدة (Rising Wave)", cat:"رومانسية وتواصل", pose:"missionary", diff:"سهل", int:5, exc:4, how:"يتحرك الزوجان بحركة دائرية متزامنة (شكل رقم 8) بدلاً من الحركة الخطية.", why:"توزع الإحساس بلطف على كامل الجسم وتطيل المتعة.", tip:"التنفس العميق المتزامن يضاعف تأثير هذه الوضعية." },
+  { id:5, name:"5. العناق الدافئ (Warm Embrace)", cat:"رومانسية وتواصل", pose:"missionary", diff:"سهل", int:5, exc:4, how:"يلتصق الجسدان بالكامل دون فجوة ويتحركان ككتلة واحدة بهدوء تام.", why:"تزيل أي مسافة وتعزز الأمان والاندماج الروحي.", tip:"ركزوا على التلامس الجلدي الكامل والقبلات الهادئة." },
+  { id:6, name:"6. الفراشة الرقيقة (Gentle Butterfly)", cat:"رومانسية وتواصل", pose:"missionary", diff:"سهل", int:4, exc:5, how:"تثني الزوجة ركبتيها نحو صدرها برفق مع استناد الزوج على مرفقيه.", why:"تجمع بين الرومانسية والعمق المعتدل المريح.", tip:"يمكن للزوج إمساك يديها فوق رأسها لزيادة الإثارة." },
+  { id:7, name:"7. التشابك الحاني (Tender Intertwine)", cat:"رومانسية وتواصل", pose:"spooning", diff:"سهل", int:5, exc:4, how:"يستلقي الزوجان متواجهين على الجانب مع تشابك الساقين والذراعين.", why:"مريحة جداً وتسمح بنظرات طويلة وقبلات لا تنتهي.", tip:"مناسبة جداً لجلسات الحب الصباحية الهادئة." },
+  { id:8, name:"8. همس الوجه للوجه (Whisper)", cat:"رومانسية وتواصل", pose:"lotus", diff:"سهل", int:5, exc:4, how:"جلسة مواجهة متلاصقة مع إراحة الرأسين على الكتفين وتبادل الهمسات.", why:"تنشط حاسة السمع واللمس معاً في تناغم ساحر.", tip:"اجعلا الحركة بطيئة جداً للتركيز على كل نبضة." },
+
+  // 2. الفارسة والقيادة (7)
+  { id:9, name:"9. الملكة المتوجة (Classic Cowgirl)", cat:"الفارسة والقيادة", pose:"cowgirl", diff:"سهل", int:4, exc:5, how:"يستلقي الزوج على ظهره وتجلس الزوجة فوقه وجهاً لوجه وتتحكم في الإيقاع.", why:"تمنح الزوجة سيطرة كاملة على الزاوية والعمق والسرعة.", tip:"يمسك الزوج بخصرها لمساعدتها في الحفاظ على إيقاع مريح." },
+  { id:10, name:"10. الفارسة المائلة للأمام", cat:"الفارسة والقيادة", pose:"cowgirl", diff:"سهل", int:5, exc:5, how:"تميل الزوجة بصدرها للأمام لتلامس صدر الزوج وتقبله أثناء القيادة.", why:"تدمج بين سيطرة الزوجة ودفء الاحتضان الكامل.", tip:"الحركة الأمامية والخلفية (الطحن) تزيد الإثارة هنا بشكل رائع." },
+  { id:11, name:"11. الفارسة المائلة للخلف", cat:"الفارسة والقيادة", pose:"cowgirl", diff:"متوسط", int:3, exc:5, how:"تستند الزوجة بيديها على ساقي الزوج وتميل بجذعها للخلف قليلاً.", why:"تغير زاوية الالتقاء للأمام وتمنح الزوج مشهداً بصرياً رائعاً.", tip:"مفيدة جداً للوصول لنقاط حساسة جديدة." },
+  { id:12, name:"12. الفارسة المعكوسة (Reverse Cowgirl)", cat:"الفارسة والقيادة", pose:"rev_cowgirl", diff:"متوسط", int:3, exc:5, how:"تجلس الزوجة فوق الزوج متجهة بنظرها نحو قدميه وتستند على ساقيه.", why:"تغير زاوية الالتقاء بالكامل وتمنح إثارة بصرية عالية للزوج.", tip:"الميل للأمام قليلاً يريح الركبتين ويزيد العمق." },
+  { id:13, name:"13. الفارسة الجانبية (Side-Saddle)", cat:"الفارسة والقيادة", pose:"rev_cowgirl", diff:"متوسط", int:4, exc:4, how:"تجلس الزوجة فوق الزوج بزاوية جانبية 90 درجة مستندة بيد واحدة.", why:"تتيح للزوج مداعبة ظهرها وخصرها بحرية وتكسر الروتين.", tip:"بدّلا الاتجاه بين اليمين واليسار لتجربة إحساسين مختلفين." },
+  { id:14, name:"14. قرفصاء الفارسة (Squatting)", cat:"الفارسة والقيادة", pose:"cowgirl", diff:"متقدم", int:3, exc:5, how:"تستند الزوجة على قدميها بدلاً من ركبتيها فوق الزوج المستلقي.", why:"تمنح تحكماً فائقاً في سرعة وعمق الحركة.", tip:"يمسك الزوج بيديها لتسهيل التوازن وتقليل إجهاد الساقين." },
+  { id:15, name:"15. الفارسة المدعومة بالوسائد", cat:"الفارسة والقيادة", pose:"cowgirl", diff:"سهل", int:5, exc:4, how:"يسند الزوج ظهره على وسائد مرتفعة وتجلس الزوجة في حضنه برفق.", why:"تسهل التقبيل والتواصل وتخفف الجهد على الزوجة.", tip:"رائعة للجلسات الطويلة دون تعب." },
+
+  // 3. عميقة ومثيرة (8)
+  { id:16, name:"16. الصدفة المغلقة (Legs on Shoulders)", cat:"عميقة ومثيرة", pose:"anvil", diff:"متوسط", int:4, exc:5, how:"تستلقي الزوجة وترفع ساقيها على كتفي الزوج المائل للأمام.", why:"تزيد العمق بشكل ملحوظ وتجعل الالتقاء مركزاً جداً.", tip:"ابدآ بها بعد إحماء كافٍ لراحة عضلات الساقين." },
+  { id:17, name:"17. الجسر المرفوع (The Bridge)", cat:"عميقة ومثيرة", pose:"bridge", diff:"متقدم", int:3, exc:5, how:"ترفع الزوجة حوضها للأعلى مستندة على كتفيها وقدميها بينما يقترب الزوج بركبتيه.", why:"تخلق زاوية انحناء مثالية تركز التلامس في أعمق نقطة.", tip:"ضع وسادتين تحت أسفل ظهرها لدعم الرفعة دون إرهاق." },
+  { id:18, name:"18. السندان (The Anvil)", cat:"عميقة ومثيرة", pose:"anvil", diff:"متوسط", int:4, exc:5, how:"ترفع الزوجة ساقيها مستقيمتين للأعلى مع تقاطع الكاحلين خلف رقبة الزوج.", why:"توفر تلامساً قوياً ومباشراً وإثارة بصرية عالية.", tip:"يتحكم الزوج في العمق بهدوء لتجنب أي ضغط زائد." },
+  { id:19, name:"19. الزاوية الذهبية بالوسادة", cat:"عميقة ومثيرة", pose:"bridge", diff:"سهل", int:4, exc:5, how:"تضع الزوجة وسادتين تحت حوضها وتريح ساقيها حول خصر الزوج.", why:"تحقق عمق وضعية الجسر ولكن براحة تامة وبدون مجهود.", tip:"مناسبة جداً لإطالة مدة اللقاء." },
+  { id:20, name:"20. الفراشة المفتوحة (Open Butterfly)", cat:"عميقة ومثيرة", pose:"edge_bed", diff:"سهل", int:4, exc:5, how:"تستلقي الزوجة عند طرف السرير وترفع ركبتيها نحو صدرها بينما يقف الزوج.", why:"أقصى درجات الانفتاح والتقارب البصري والجسدي.", tip:"يمسك الزوج بكاحليها بلطف لتوجيه الإيقاع." },
+  { id:21, name:"21. المقص العميق (Deep Scissors)", cat:"عميقة ومثيرة", pose:"scissors", diff:"متوسط", int:4, exc:5, how:"تتشابك الساقان بزاوية مائلة مع ميل الزوج للأمام قليلاً.", why:"تجمع بين الاحتكاك الجانبي والعمق المركز.", tip:"حافظا على إيقاع متناغم وهادئ." },
+  { id:22, name:"22. القوس المعلق (Suspended Arch)", cat:"عميقة ومثيرة", pose:"bridge", diff:"متقدم", int:3, exc:5, how:"يمسك الزوج بخصر الزوجة ويرفع حوضها قليلاً عن السرير أثناء الركوع.", why:"تمنح الزوج تحكماً استثنائياً وزاوية إثارة مذهلة.", tip:"تحتاج للياقة بسيطة ويمكن دعمها بوسادة." },
+  { id:23, name:"23. الكلاسيكية المرتفعة (Elevated)", cat:"عميقة ومثيرة", pose:"missionary", diff:"سهل", int:5, exc:5, how:"يرفع الزوج جذعه للأعلى مستنداً على يديه مع رفع ساقي الزوجة حول خصره.", why:"تعطي رؤية كاملة وعمقاً أكبر من الكلاسيكية العادية.", tip:"انظرا في أعين بعضكما طوال الوقت." },
+
+  // 4. خلفية (7)
+  { id:24, name:"24. الخلفية الكلاسيكية (Classic Doggy)", cat:"خلفية", pose:"doggy", diff:"سهل", int:3, exc:5, how:"تستند الزوجة على يديها وركبتيها بينما يركع الزوج خلفها ممسكاً بخصرها.", why:"توفر أعمق درجة التقاء وتثير الحماس والاندفاع بسرعة.", tip:"يمكن للزوجة إراحة صدرها على وسادة لتقليل الضغط على الذراعين." },
+  { id:25, name:"25. التاج المنحني (Face-Down Arch)", cat:"خلفية", pose:"doggy", diff:"سهل", int:3, exc:5, how:"تخفض الزوجة صدرها ورأسها على السرير وترفع حوضها للأعلى.", why:"تزيد الانحناء الطبيعي للظهر وتجعل الالتقاء أكثر عمقاً.", tip:"مريحة جداً للذراعين وتسمح بمداعبة الظهر بالكامل." },
+  { id:26, name:"26. الاحتضان المنبطح (Prone Bone)", cat:"خلفية", pose:"prone", diff:"سهل", int:4, exc:5, how:"تستلقي الزوجة على بطنها مع وسادة تحت حوضها ويستلقي الزوج فوقها.", why:"تجمع بين ثقل احتضان الزوج الكامل ودفء التلامس الخلفي.", tip:"همسات الزوج في أذنها ترفع الإثارة لأقصى درجة." },
+  { id:27, name:"27. الخلفية المائلة المريحة (Lazy Dog)", cat:"خلفية", pose:"prone", diff:"سهل", int:4, exc:4, how:"تستلقي الزوجة على بطنها مائلة قليلاً للجانب ويلتقي بها الزوج من الخلف.", why:"أقل إجهاداً من الخلفية التقليدية وتوفر تلامساً دافئاً.", tip:"ثني إحدى ركبتي الزوجة يضبط الزاوية بدقة." },
+  { id:28, name:"28. الخلفية عند حافة السرير", cat:"خلفية", pose:"standing_rear", diff:"سهل", int:3, exc:5, how:"تميل الزوجة بجزئها العلوي على السرير بينما يقف الزوج على الأرض خلفها.", why:"تمنح الزوج ثباتاً وقوة تحكم عالية جداً.", tip:"اضبطا ارتفاع الحوض بوسادة إذا كان السرير منخفضاً." },
+  { id:29, name:"29. الركوع المرتفع (High Kneeling)", cat:"خلفية", pose:"doggy", diff:"متوسط", int:4, exc:5, how:"ترفع الزوجة جذعها للأعلى وهي راكعة بينما يحتضنها الزوج من الخلف.", why:"تسمح للزوج بمداعبة مقدمة جسمها وتقبيل رقبتها.", tip:"تمنح إحساساً قوياً بالاحتواء والسيطرة اللطيفة." },
+  { id:30, name:"30. الخلفية على الكرسي", cat:"خلفية", pose:"chair", diff:"متوسط", int:3, exc:5, how:"تستند الزوجة بيديها على ظهر الكرسي أو مقعده ويقف الزوج خلفها.", why:"تكسر روتين السرير وتوفر دعماً ممتازاً للذراعين.", tip:"تأكدا من ثبات الكرسي على الأرض." },
+
+  // 5. جانبية ومريحة (7)
+  { id:31, name:"31. الملعقة الحانية (Classic Spooning)", cat:"جانبية ومريحة", pose:"spooning", diff:"سهل", int:5, exc:4, how:"يستلقي الزوجان على نفس الجانب، الزوج خلف الزوجة ويحتضنها بذراعيه.", why:"مريحة جداً ومثالية للصباح أو الأوقات الهادئة الطويلة.", tip:"ترفع الزوجة ساقها العلوية قليلاً لتسهيل الالتقاء." },
+  { id:32, name:"32. الملعقة المفتوحة (Face-to-Face)", cat:"جانبية ومريحة", pose:"spooning", diff:"سهل", int:5, exc:4, how:"في وضعية الملعقة تلتف الزوجة بنصفها العلوي لتنظر في عيني الزوج وتقبله.", why:"تجمع بين راحة الجانب ودفء التواصل البصري.", tip:"رائعة لإطالة مدة اللقاء دون أي إرهاق." },
+  { id:33, name:"33. القمر الهلالي (Crescent Moon)", cat:"جانبية ومريحة", pose:"spooning", diff:"سهل", int:5, exc:4, how:"ينحني جسدا الزوجين على شكل هلال متطابق مع تشابك الأقدام والأيدي.", why:"تحافظ على دفء الجسم وتناسب ليالي الشتاء.", tip:"مداعبة الرقبة والكتف من الخلف تضاعف سحرها." },
+  { id:34, name:"34. المقص الجانبي (Scissors)", cat:"جانبية ومريحة", pose:"scissors", diff:"سهل", int:4, exc:4, how:"يستلقي الزوجان بزاوية متقاطعة بحيث تتشابك ساقا الزوجة مع ساق الزوج.", why:"تتيح حرية كاملة لليدين في المداعبة وتلامساً مبتكراً.", tip:"وسادة تحت الرأس تجعل الرقبة في راحة تامة." },
+  { id:35, name:"35. النجمة الجانبية (T-Square)", cat:"جانبية ومريحة", pose:"scissors", diff:"سهل", int:4, exc:4, how:"تستلقي الزوجة على ظهرها ويجلس الزوج بجانبها متكئاً على مرفقه بزاوية 90 درجة.", why:"لا تتطلب مجهوداً بدنياً وتسمح بمداعبة مستمرة.", tip:"مثالية للاسترخاء الليلي الطويل." },
+  { id:36, name:"36. الالتفاف المزدوج (Pretzel Dip)", cat:"جانبية ومريحة", pose:"scissors", diff:"متوسط", int:4, exc:5, how:"تستلقي الزوجة على جانبها ويرفع الزوج إحدى ساقيها فوق خصره وهو راكع.", why:"تجمع بين التواصل البصري الجانبي والعمق الكبير.", tip:"تمنح الزوج حرية استخدام كلتا يديه للمداعبة." },
+  { id:37, name:"37. راحة الصباح الجانبية", cat:"جانبية ومريحة", pose:"spooning", diff:"سهل", int:5, exc:3, how:"استلقاء جانبي متقابل مع إراحة الرأسين على نفس الوسادة وحركة بطيئة.", why:"مثالية لبداية يوم مليء بالمودة والحب.", tip:"التركيز على القبلات البطيئة هو سر هذه الوضعية." },
+
+  // 6. جلوس واحتضان (6)
+  { id:38, name:"38. زهرة اللوتس (Intertwined Lotus)", cat:"جلوس واحتضان", pose:"lotus", diff:"متوسط", int:5, exc:5, how:"يجلس الزوج متربعاً وتجلس الزوجة في حضنه وجهاً لوجه وتلف ساقيها حول خصره.", why:"تدمج الجسدين في وحدة واحدة مع تنفس ونبض مشترك.", tip:"الحركة الدائرية البطيئة للحوض تفوق أي حركة سريعة." },
+  { id:39, name:"39. الكرسي الملكي المتقابل", cat:"جلوس واحتضان", pose:"chair", diff:"سهل", int:5, exc:5, how:"يجلس الزوج على كرسي مريح وتجلس الزوجة فوقه وجهاً لوجه.", why:"تمنح دعماً ممتازاً للظهر وتجعل التحكم في العمق سهلاً.", tip:"تثبيت قدمي الزوجة على الأرض يعطيها قوة دفع مريحة." },
+  { id:40, name:"40. الكرسي الخلفي (Reverse Lap)", cat:"جلوس واحتضان", pose:"chair", diff:"سهل", int:4, exc:5, how:"يجلس الزوج وتجلس الزوجة في حضنه معطية ظهرها لصدره.", why:"تتيح للزوج احتضانها بالكامل ومداعبة مقدمة جسمها بيديه.", tip:"مريحة جداً وتسمح بالاسترخاء التام للزوجة." },
+  { id:41, name:"41. عناق الأريكة الجانبي", cat:"جلوس واحتضان", pose:"chair", diff:"سهل", int:5, exc:4, how:"يجلس الزوج على الأريكة وتجلس الزوجة فوقه بزاوية مائلة مستندة على مسند الذراع.", why:"تغير أجواء غرفة النوم وتضفي عفوية جميلة.", tip:"استخدما وسادة الأريكة لراحة الظهر." },
+  { id:42, name:"42. الجلوس المتمايل (Seated Straddle)", cat:"جلوس واحتضان", pose:"lotus", diff:"سهل", int:5, exc:4, how:"يجلس الزوج ماداً ساقيه للأمام وتجلس الزوجة فوقه وتتمايل للأمام والخلف.", why:"أسهل من اللوتس لمن يجد صعوبة في التربع.", tip:"يسند الزوج ظهره على مسند السرير لراحة أكبر." },
+  { id:43, name:"43. الانسجام الكامل (Complete Harmony)", cat:"جلوس واحتضان", pose:"lotus", diff:"سهل", int:5, exc:4, how:"جلسة مواجهة هادئة تتضمن نظرات متواصلة وتنفساً مشتركاً.", why:"مثالية لختام الليلة بأعلى درجة من الرضا العاطفي.", tip:"لا تتعجلا الحركة؛ استمتعا بكل ثانية." },
+
+  // 7. وقوف وحماس (6)
+  { id:44, name:"44. الاحتضان أمام الجدار", cat:"وقوف وحماس", pose:"standing", diff:"متوسط", int:4, exc:5, how:"تستند الزوجة بظهرها إلى الجدار ويرفع الزوج إحدى ساقيها حول خصره.", why:"تضفي شعوراً بالعفوية والشغف المفاجئ في أي غرفة.", tip:"ضع وسادة صغيرة خلف ظهر الزوجة لراحتها." },
+  { id:45, name:"45. الرقصة البطيئة الواقفة", cat:"وقوف وحماس", pose:"standing", diff:"سهل", int:5, exc:4, how:"يقف الزوجان متقابلين في عناق كامل مع حركة متمايلة هادئة.", why:"تعيد ذكريات الرومانسية الأولى وتناسب كل الأوقات.", tip:"مراعاة فرق الطول بثني الركبتين قليلاً." },
+  { id:46, name:"46. الاستناد الخلفي على الطاولة", cat:"وقوف وحماس", pose:"standing_rear", diff:"سهل", int:3, exc:5, how:"تميل الزوجة للأمام مستندة على حافة طاولة أو سطح ويقف الزوج خلفها.", why:"سهلة التطبيق وتمنح الزوج تحكماً ممتازاً.", tip:"انحناء ظهر الزوجة قليلاً للأسفل يحسن الزاوية." },
+  { id:47, name:"47. الوقوف بساق مرفوعة", cat:"وقوف وحماس", pose:"standing", diff:"متوسط", int:4, exc:5, how:"تضع الزوجة إحدى قدميها على كرسي أو حافة السرير بينما يقف الزوج أمامها.", why:"تفتح الزاوية وتسهل الالتقاء الواقف بدون حمل كامل الوزن.", tip:"مناسبة جداً ومريحة لكلا الطرفين." },
+  { id:48, name:"48. الحمل والاحتضان (Standing Lift)", cat:"وقوف وحماس", pose:"standing", diff:"متقدم", int:5, exc:5, how:"يحمل الزوج زوجته وهي تلف ساقيها حول خصره مع استناد ظهرها للجدار.", why:"قمة الشغف والإثارة والاندماج الجسدي.", tip:"استناد الزوجة للجدار يقلل 60% من الجهد على الزوج." },
+  { id:49, name:"49. عناق الدش الدافئ", cat:"وقوف وحماس", pose:"standing_rear", diff:"متوسط", int:4, exc:5, how:"وقوف متقارب تحت الماء الدافئ مع استناد الزوجة على جدار الحمام.", why:"تجمع بين الاسترخاء بالماء الدافئ وحماس التغيير.", tip:"استخدما سجادة مانعة للانزلاق للأمان التام." },
+
+  // 8. حافة السرير ومبتكرة (7)
+  { id:50, name:"50. لقاء حافة السرير الكلاسيكي", cat:"حافة السرير ومبتكرة", pose:"edge_bed", diff:"سهل", int:4, exc:5, how:"تستلقي الزوجة على السرير وحوضها عند الحافة تماماً بينما يقف الزوج أمامها.", why:"تجمع بين راحة استلقاء الزوجة وقوة تحكم الزوج.", tip:"ترفع الزوجة ساقيها على كتفي الزوج لزيادة التقارب." },
+  { id:51, name:"51. فراشة حافة السرير", cat:"حافة السرير ومبتكرة", pose:"edge_bed", diff:"سهل", int:4, exc:5, how:"تستلقي الزوجة عند الحافة وتضم ركبتيها لصدرها مع انحناء الزوج فوقها.", why:"تسمح بتقبيل الزوجة مع الحفاظ على عمق الوقوف.", tip:"مريحة جداً وتناسب جميع الأطوال." },
+  { id:52, name:"52. الحافة الجانبية المرتفعة", cat:"حافة السرير ومبتكرة", pose:"edge_bed", diff:"متوسط", int:4, exc:5, how:"تستلقي الزوجة على جانبها عند حافة السرير ويقف الزوج ممسكاً بساقها العلوية.", why:"تجمع بين سهولة الجانب وقوة الوقوف.", tip:"تتيح للزوجة الاسترخاء الكامل." },
+  { id:53, name:"53. التوازن المعلق (Wheelbarrow)", cat:"حافة السرير ومبتكرة", pose:"wheelbarrow", diff:"متقدم", int:3, exc:5, how:"تستند الزوجة بيديها على السرير ويرفع الزوج حوضها وساقيها.", why:"وضعية رياضية جريئة تكسر الملل وترفع الأدرينالين.", tip:"استخدام حافة السرير المنخفضة يجعلها أسهل وأكثر أماناً." },
+  { id:54, name:"54. التناغم المتبادل (69 Harmony)", cat:"حافة السرير ومبتكرة", pose:"sixtynine", diff:"متوسط", int:5, exc:5, how:"يستلقي الزوجان في اتجاهين متعاكسين لتبادل المداعبة الحسية في نفس اللحظة.", why:"تجربة حسية متبادلة ترفع الإثارة لأقصى درجة قبل أو أثناء اللقاء.", tip:"يمكن تطبيقها على الجانب لمزيد من الراحة." },
+  { id:55, name:"55. الجسر الجانبي المبتكر", cat:"حافة السرير ومبتكرة", pose:"bridge", diff:"متقدم", int:4, exc:5, how:"ترفع الزوجة حوضها بزاوية مائلة مع استناد الزوج بجانبها.", why:"تغير زاوية الاحتكاك وتكشف نقاط إثارة جديدة.", tip:"استخدما وسادة داعمة تحت الجانب." },
+  { id:56, name:"56. مقعد الطاولة المبتكر", cat:"حافة السرير ومبتكرة", pose:"edge_bed", diff:"سهل", int:5, exc:5, how:"تجلس الزوجة على حافة طاولة متينة وتلف ساقيها حول خصر الزوج الواقف.", why:"مثالية للتواصل البصري والقبلات العميقة مع حماس التغيير.", tip:"ضعا منشفة ناعمة على الطاولة لراحة الزوجة." }
+];
+
+let filteredPos = [...positionsDB];
+let curPosIdx = 0;
+let curPosCat = 'الكل';
+let favPosSet = new Set(JSON.parse(localStorage.getItem('bs_favs') || '[]'));
+let triedPosSet = new Set(JSON.parse(localStorage.getItem('bs_tried') || '[]'));
+
+function selectPosCat(cat, btn) {
+  SFX.click();
+  curPosCat = cat;
+  document.querySelectorAll('#pos-cats .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  filterPositions();
+}
+
+function filterPositions() {
+  const q = document.getElementById('pos-search').value.trim().toLowerCase();
+  filteredPos = positionsDB.filter(p => {
+    const matchCat = curPosCat === 'الكل' || (curPosCat === 'المفضلة' ? favPosSet.has(p.id) : p.cat === curPosCat);
+    const matchQ = !q || p.name.toLowerCase().includes(q) || p.how.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  curPosIdx = 0;
+  renderPosCard();
+}
+
+function renderPosCard() {
+  if (!filteredPos.length) {
+    document.getElementById('pos-title').textContent = 'لا توجد وضعيات مطابقة';
+    document.getElementById('pos-counter').textContent = '0 / 0';
+    return;
+  }
+  const p = filteredPos[curPosIdx];
+  activePoseKey = p.pose;
+  document.getElementById('pos-counter').textContent = `${curPosIdx + 1} / ${filteredPos.length}`;
+  document.getElementById('pos-cat-badge').textContent = p.cat;
+  document.getElementById('pos-title').textContent = p.name;
+  document.getElementById('pos-diff').textContent = `الصعوبة: ${p.diff}`;
+  document.getElementById('pos-int').textContent = `الحميمية: ${'⭐'.repeat(p.int)}`;
+  document.getElementById('pos-exc').textContent = `الإثارة: ${'🔥'.repeat(p.exc)}`;
+  document.getElementById('pos-how').textContent = p.how;
+  document.getElementById('pos-why').textContent = p.why;
+  document.getElementById('pos-tip').textContent = p.tip;
+
+  const isFav = favPosSet.has(p.id);
+  document.getElementById('btn-fav-pos').textContent = isFav ? '❤️ في المفضلة' : '🤍 إضافة للمفضلة';
+  const isTried = triedPosSet.has(p.id);
+  document.getElementById('btn-tried-pos').textContent = isTried ? '✅ جربناها!' : '⬜ جربناها؟';
+}
+
+function toggleFavPos() {
+  SFX.click();
+  const p = filteredPos[curPosIdx]; if (!p) return;
+  if (favPosSet.has(p.id)) favPosSet.delete(p.id); else favPosSet.add(p.id);
+  localStorage.setItem('bs_favs', JSON.stringify([...favPosSet]));
+  renderPosCard();
+}
+function toggleTriedPos() {
+  SFX.chime();
+  const p = filteredPos[curPosIdx]; if (!p) return;
+  if (triedPosSet.has(p.id)) triedPosSet.delete(p.id); else triedPosSet.add(p.id);
+  localStorage.setItem('bs_tried', JSON.stringify([...triedPosSet]));
+  renderPosCard();
+}
+function nextPos() { SFX.click(); if (!filteredPos.length) return; curPosIdx = (curPosIdx + 1) % filteredPos.length; renderPosCard(); }
+function prevPos() { SFX.click(); if (!filteredPos.length) return; curPosIdx = (curPosIdx - 1 + filteredPos.length) % filteredPos.length; renderPosCard(); }
+function randomPosition() {
+  SFX.dice();
+  if (!filteredPos.length) return;
+  curPosIdx = Math.floor(Math.random() * filteredPos.length);
+  renderPosCard();
+  showToast('🎲 تم اختيار وضعية عشوائية للتنفيذ!');
+}
+
+/* =========================================================================
+   6. GAME 2: BOARD GAME (رحلة السعادة - 30 TILES)
+   ========================================================================= */
+const boardEvents = [
+  "🚩 البداية! انطلقا نحو السعادة",
+  "💋 قبلة عميقة وبطيئة لمدة 20 ثانية",
+  "💬 اهمس للشريك بأكثر ما يعجبك فيه",
+  "💆‍♂️ مساج للكتفين والرقبة لمدة دقيقة",
+  "⬆️ حظ سعيد! تقدم خطوتين للأمام",
+  "🔥 اخلع قطعة ملابس واحدة بأسلوب مثير",
+  "🃏 بطاقة سرية: أجب بصراحة على سؤال يختاره الشريك",
+  "💋 5 قبلات في 5 أماكن مختلفة من الوجه والرقبة",
+  "👀 تواصل بصري صامت لمدة 30 ثانية ثم عناق",
+  "🧘‍♀️ افتحا الموسوعة واختارا وضعية للتجربة لاحقاً",
+  "🎁 الشريك ينفذ لك طلباً رومانسياً فورياً",
+  "🔥 مداعبة ناعمة للرقبة والأذن لمدة 45 ثانية",
+  "⏪ استراحة حب! ارجع خطوة وقبّل الشريك",
+  "💃 رقصة بطيئة متلاصقة لمدة دقيقة",
+  "🌶️ تحدي جريء: اخلع قطعة ملابس أخرى",
+  "💋 قبلة شغوفة لا تقل عن 30 ثانية",
+  "⬆️ حظ رائع! تقدم خطوتين للأمام",
+  "💆‍♀️ تدليك حسي لأسفل الظهر لمدة دقيقة",
+  "🤫 همسة جريئة في الأذن بما تريد فعله الليلة",
+  "🎲 ارمِ النرد مرة إضافية فوراً!",
+  "🔥 تغطية عيني الشريك ومفاجأته بـ 5 قبلات",
+  "🧘‍♀️ طبّقا وضعية عشوائية من الموسوعة لمدة دقيقتين",
+  "💋 لمسات ناعمة بأطراف الأصابع لمدة دقيقة",
+  "🌶️ الشريك يتولى القيادة الكاملة لمدة 3 دقائق",
+  "⬆️ اقتربتما! تقدم خطوة للأمام",
+  "🔥 اخلع قطعة ملابس أو نفذ عقوبة إغراء",
+  "💞 عناق جسدي كامل بدون حواجز لمدة دقيقة",
+  "💋 10 قبلات متتالية من الرقبة نزولاً",
+  "🔥 خطوة واحدة على القمة! طلب مطاع للشريك",
+  "🏆 الجائزة الكبرى! الفائز يختار الوضعية والسيناريو الكامل لبقية الليلة 🔥❤️"
+];
+let bPos1 = 1, bPos2 = 1, bTurn = 1, bBusy = false;
+
+function renderBoard() {
+  const grid = document.getElementById('board-grid');
+  grid.innerHTML = '';
+  for (let i = 1; i <= 30; i++) {
+    const isSpec = [5, 10, 15, 20, 22, 25].includes(i);
+    const isFin = i === 30;
+    const ico = isFin ? '🏆' : (i === 1 ? '🚩' : (i % 5 === 0 ? '🔥' : (i % 3 === 0 ? '💋' : '✨')));
+    let tokens = '';
+    if (bPos1 === i) tokens += '<span class="token m"></span>';
+    if (bPos2 === i) tokens += '<span class="token f"></span>';
+    grid.innerHTML += `<div class="board-tile ${isSpec?'special':''} ${isFin?'finish':''}">
+      <span class="tile-num">${i}</span>
+      <span style="font-size:1rem;">${ico}</span>
+      <div class="tokens-wrap">${tokens}</div>
+    </div>`;
+  }
+  updateBoardUI();
+}
+function updateBoardUI() {
+  document.getElementById('b-p1').textContent = bPos1;
+  document.getElementById('b-p2').textContent = bPos2;
+  const tb = document.getElementById('b-turn-badge');
+  tb.textContent = `دور ${bTurn === 1 ? p1Name : p2Name}`;
+  tb.style.background = bTurn === 1 ? 'var(--blue-dark)' : 'var(--pink-dark)';
+}
+function rollBoardDice() {
+  if (bBusy) return;
+  bBusy = true;
+  SFX.dice();
+  const roll = Math.floor(Math.random() * 6) + 1;
+  document.getElementById('board-event-box').textContent = `🎲 ظهر الرقم (${roll}) لـ ${bTurn === 1 ? p1Name : p2Name}...`;
+  let steps = roll;
+  const iv = setInterval(() => {
+    SFX.tick();
+    if (bTurn === 1) bPos1 = Math.min(30, bPos1 + 1);
+    else bPos2 = Math.min(30, bPos2 + 1);
+    renderBoard();
+    steps--;
+    if (steps <= 0) {
+      clearInterval(iv);
+      const pos = bTurn === 1 ? bPos1 : bPos2;
+      if (pos === 5 || pos === 17) {
+        if (bTurn === 1) bPos1 = Math.min(30, bPos1 + 2); else bPos2 = Math.min(30, bPos2 + 2);
+        renderBoard();
+      }
+      const finalPos = bTurn === 1 ? bPos1 : bPos2;
+      document.getElementById('board-event-box').textContent = `الخانة ${finalPos}: ${boardEvents[finalPos - 1]}`;
+      if (finalPos === 30) {
+        SFX.chime();
+        showToast(`🏆 مبروك! ${bTurn === 1 ? p1Name : p2Name} وصل للقمة!`);
+      }
+      if (finalPos !== 20) bTurn = bTurn === 1 ? 2 : 1;
+      updateBoardUI();
+      bBusy = false;
+    }
+  }, 220);
+}
+function resetBoard() {
+  SFX.click();
+  bPos1 = 1; bPos2 = 1; bTurn = 1; bBusy = false;
+  document.getElementById('board-event-box').textContent = 'ارمِ النرد لبدء رحلة السعادة نحو الخانة 30!';
+  renderBoard();
+}
+
+/* =========================================================================
+   7. GAME 3: TRUTH OR DARE PRO (4 LEVELS)
+   ========================================================================= */
+const todDB = {
+  0: {
+    truth: [
+      "ما أكثر لمسة مني تجعلك تشعر بالحب والأمان فوراً؟",
+      "ما أجمل ذكرى رومانسية جمعتنا ولا تنساها أبداً؟",
+      "أين تحب أن أقبّلك ببطء لمدة دقيقة الآن؟",
+      "ما أكثر شيء يعجبك في ملامحي وتحب النظر إليه؟",
+      "متى شعرت بأقوى اشتياق لي خلال هذا الأسبوع؟",
+      "ما الكلمة التي تحب سماعها مني قبل النوم؟",
+      "لو سافرنا غداً لجزيرة وحدنا، ما أول شيء سنفعله؟",
+      "ما أكثر صفة في شخصيتي تجذبك إليّ؟",
+      "ما الأغنية التي تذكرك بي دائماً؟",
+      "ما أجمل مفاجأة تتمنى أن أفعلها لك قريباً؟",
+      "كيف تصف شعورك عند أول لقاء بيننا؟",
+      "ما أكثر وقت في اليوم تحب أن نكون فيه قريبين؟"
+    ],
+    dare: [
+      "قبّل الشريك 10 قبلات ناعمة في الوجه والرقبة.",
+      "انظر في عيني الشريك بصمت لمدة 45 ثانية ثم قبّله.",
+      "دلّك أكتاف ورقبة الشريك برفق لمدة دقيقتين.",
+      "اهمس في أذن الشريك بأجمل 3 أشياء تحبها فيه.",
+      "ارقص رقصة بطيئة متلاصقة مع الشريك لمدة دقيقة.",
+      "احتضن الشريك بقوة لمدة 40 ثانية دون كلام.",
+      "قبّل يدي الشريك وقدّم له إطراءً صادقاً.",
+      "مرّر أصابعك بلطف في شعر الشريك لمدة دقيقة.",
+      "اكتب كلمة حب بإصبعك على ظهر الشريك ليكتشفها.",
+      "اجلس في حضن الشريك وتبادلا 5 قبلات بطيئة.",
+      "أغلق عيني الشريك وفاجئه بقبلة في مكان يختاره قلبك.",
+      "أمسك بيدي الشريك وتنفّسا معاً ببطء لمدة دقيقة."
+    ]
+  },
+  1: {
+    truth: [
+      "ما أكثر حركة أقوم بها وتلفت انتباهك وتثيرك فوراً؟",
+      "ما أكثر قطعة ملابس أو لون تحب أن أرتديه لك؟",
+      "هل تفضل المبادرة الهادئة أم المفاجئة السريعة؟",
+      "ما أكثر منطقة في جسمك تتأثر بالهمس واللمس الخفيف؟",
+      "ما الموقف الذي شعرت فيه برغبة شديدة في تقبيلي؟",
+      "هل تحب الإضاءة الخافتة أم الشموع أم الظلام التام؟",
+      "ما أكثر جزء في جسدي يجذب نظرك دائماً؟",
+      "ما المدة المثالية للمداعبة قبل اللقاء برأيك؟",
+      "هل هناك عطر معين عليّ يجعلك تفقد تركيزك؟",
+      "ما الوضعية الرومانسية المفضلة لديك في الموسوعة؟",
+      "ما أكثر قبلة بيننا تتمنى تكرارها الآن؟",
+      "هل تحب أن أكون أكثر جرأة في التعبير عن رغبتي؟"
+    ],
+    dare: [
+      "قبّل رقبة الشريك ببطء شديد لمدة 45 ثانية.",
+      "اخلع قطعة ملابس خارجية واحدة من الشريك ببطء.",
+      "داعب أذن الشريك بالهمس والقبلات الخفيفة لمدة 30 ثانية.",
+      "مرّر أطراف أصابعك على ظهر الشريك لمدة دقيقة كاملة.",
+      "قبّل الشريك قبلة عميقة لا تقل عن 25 ثانية.",
+      "قم بتدليك ساقي أو ظهر الشريك بلمسات مشوقة لدقيقتين.",
+      "اختر وضعية رومانسية من الموسوعة وجرّباها الآن.",
+      "اجعل الشريك يستلقي وداعبه بلطف لمدة دقيقة دون أن يتحرك.",
+      "تبادلا القبلات مع تشابك الأصابع بقوة لمدة دقيقة.",
+      "اهمس برغبة تتمنى تحقيقها الليلة في أذن الشريك.",
+      "قبّل كتفي الشريك وصدره ببطء وإغراء.",
+      "ارقص رقصة إغراء خفيفة أمام الشريك لمدة 30 ثانية."
+    ]
+  },
+  2: {
+    truth: [
+      "ما الوضعية الجريئة التي تتمنى تجربتها الليلة؟",
+      "ما أكثر حركة أثناء العلاقة توصلك لقمة الإثارة؟",
+      "هل هناك مكان غير معتاد في المنزل تتخيل أن نكون فيه معاً؟",
+      "ما الصوت أو الهمسة التي تثير غرائزك فوراً؟",
+      "ما الشيء الذي تتمنى أن أفعله بك أكثر أثناء اللقاء؟",
+      "هل تحب أن تتولى القيادة أم أن أسيطر أنا بالكامل؟",
+      "ما أكثر خيال حميمي يراودك عندما نكون معاً؟",
+      "ما أكثر جزء في جسمك يتوق للمس في هذه اللحظة؟",
+      "هل جربت التفكير بي بطريقة جريئة أثناء النهار؟ أخبرني!",
+      "ما أسرع طريقة تجعلك في مزاج الشغف الكامل؟",
+      "أي وضعية خلفية أو جانبية تفضل أكثر ولماذا؟",
+      "إذا كان لك 5 دقائق مطاعة بالكامل، ماذا ستطلب؟"
+    ],
+    dare: [
+      "اخلع قطعة ملابس من الشريك ببطء شديد بيد واحدة فقط.",
+      "اربط يدي الشريك بوشاح ناعم وداعبه لدقيقتين.",
+      "قبّل الشريك من رقبته نزولاً ببطء لمدة 60 ثانية.",
+      "اختر وضعية عشوائية من الموسوعة وابدآ بتطبيقها الآن.",
+      "أغلق عيني الشريك وفاجئه بلمسات وقبلات مثيرة لدقيقتين.",
+      "داعب الشريك ببطء مع التوقف كل 15 ثانية لزيادة الترقب.",
+      "تولَّ القيادة الكاملة لمدة 3 دقائق ووجّه الشريك كما تحب.",
+      "استخدم قطعة ثلج أو لمسة دافئة على رقبة وصدر الشريك.",
+      "نفّذ رغبة جريئة يختارها الشريك الآن فوراً.",
+      "طبّق مساجاً حسياً مثيراً لمدة دقيقتين في المنطقة التي يختارها الشريك.",
+      "قبّل الشريك 15 قبلة شغوفة في أماكن متفرقة.",
+      "اختر وضعية من قسم (عميقة ومثيرة) وطبّقاها معاً."
+    ]
+  },
+  3: {
+    truth: [
+      "صف لي بالتفصيل ما تريدني أن أفعله بك الآن!",
+      "ما أجرأ خيال حميمي لم تخبرني به من قبل؟",
+      "ما أكثر لحظة شغف لا تُنسى جمعتنا على الإطلاق؟",
+      "ما الكلمة الجريئة التي تحب أن أهمس بها أثناء الذروة؟",
+      "لو كنت مقيّد اليدين الآن، ما أول شيء تتمنى أن أفعله بك؟",
+      "ما أكثر وضعية تجعلك تفقد السيطرة تماماً؟",
+      "أين تحب أن تترك قبلاتي أثراً الليلة؟",
+      "ما السيناريو الحميمي الكامل الذي تحلم به معنا؟",
+      "هل تفضل الإيقاع السريع المندفع أم البطيء العميق؟",
+      "ما أكثر حركة مني تجعلك تطلب المزيد فوراً؟",
+      "ما الرغبة السرية التي تريد تحقيقها قبل انتهاء الليلة؟",
+      "كيف تصف رغبتك بي الآن من 1 إلى 10 ولماذا؟"
+    ],
+    dare: [
+      "نفّذ وضعية عشوائية من الموسوعة الآن لمدة 3 دقائق كاملة!",
+      "تولَّ السيطرة التامة لمدة 5 دقائق بلا أي اعتراض من الشريك.",
+      "داعب الشريك في أكثر مناطقه حساسية لمدة دقيقتين ببطء.",
+      "أغمض عيني الشريك وامنحه 3 دقائق من الإغراء المتواصل.",
+      "اخلع كل ما يعيق التلامس الجسدي الكامل الآن.",
+      "طبّق وضعية (التناغم المتبادل 69) أو وضعية يختارها الشريك.",
+      "اهمس بكلمات شغف جريئة أثناء مداعبة متواصلة لدقيقتين.",
+      "قد الشريك إلى مكان جديد في الغرفة لتطبيق وضعية واقفة.",
+      "نفّذ تحدي نرد الشغف الثلاثي مرتين متتاليتين الآن.",
+      "امنح الشريك قبلة شغوفة طويلة متبوعة بمداعبة جريئة.",
+      "اختر وضعية من قسم (الفارسة أو الخلفية) وابدآ فوراً.",
+      "خضوع تام لرغبات الشريك لمدة 4 دقائق كاملة!"
+    ]
+  }
+};
+const penaltiesList = [
+  "💋 عقوبة الإغراء: تقبيل الشريك 15 قبلة بطيئة متتالية.",
+  "🔥 عقوبة الإغراء: خلع قطعة ملابس فوراً بأسلوب مثير.",
+  "⏳ عقوبة الإغراء: الخضوع التام للمسات الشريك لمدة دقيقتين دون حركة.",
+  "💆‍♂️ عقوبة الإغراء: مساج حسي مثير لمدة 3 دقائق.",
+  "🧘‍♀️ عقوبة الإغراء: تنفيذ وضعية يختارها الشريك من الموسوعة فوراً!"
+];
+let todTurn = 1, todS1 = 0, todS2 = 0;
+
+function drawTOD(type) {
+  SFX.click();
+  const list = todDB[currentLevel][type];
+  const txt = list[Math.floor(Math.random() * list.length)];
+  const b = document.getElementById('tod-badge');
+  b.textContent = type === 'truth' ? '💬 سؤال صراحة' : '🔥 تحدي جرأة';
+  b.style.background = type === 'truth' ? 'var(--blue)' : 'var(--pink-dark)';
+  b.style.color = type === 'truth' ? '#04131f' : '#fff';
+  document.getElementById('tod-text').textContent = txt;
+  document.getElementById('tod-penalty').style.display = 'none';
+}
+function completeTOD() {
+  SFX.chime();
+  if (todTurn === 1) todS1++; else todS2++;
+  todTurn = todTurn === 1 ? 2 : 1;
+  document.getElementById('tod-s1').textContent = todS1;
+  document.getElementById('tod-s2').textContent = todS2;
+  document.getElementById('tod-turn').textContent = `الدور: ${todTurn === 1 ? p1Name : p2Name}`;
+  showToast('✅ ممتاز! تم احتساب النقطة وتبديل الدور');
+}
+function showPenalty() {
+  SFX.dice();
+  const p = penaltiesList[Math.floor(Math.random() * penaltiesList.length)];
+  const box = document.getElementById('tod-penalty');
+  box.textContent = p;
+  box.style.display = 'block';
+}
+
+/* =========================================================================
+   8. GAME 4: INTERACTIVE SCRATCH CARDS
+   ========================================================================= */
+const scratchRewards = [
+  "💋 20 قبلة بطيئة في أماكن يختارها الشريك",
+  "🧘‍♀️ تطبيق وضعية عشوائية من الموسوعة الآن!",
+  "💆‍♀️ جلسة مساج حسي لمدة 5 دقائق كاملة",
+  "🔥 خلع قطعة ملابس بأسلوب إغراء بطيء",
+  "🤫 أمر سري مطاع بالكامل لمدة 5 دقائق",
+  "🌶️ مداعبة متواصلة لمدة دقيقتين مع تغطية العينين",
+  "💞 قسيمة حب مجانية تُستخدم الليلة أو غداً",
+  "💃 رقصة رومانسية متلاصقة مع قبلات عميقة"
+];
+let scratchDrawing = false;
+
+function initScratchCanvas() {
+  const c = document.getElementById('scratch-canvas');
+  if (!c) return;
+  c.width = c.offsetWidth || 320;
+  c.height = c.offsetHeight || 190;
+  const ctx = c.getContext('2d');
+  ctx.globalCompositeOperation = 'source-over';
+  const g = ctx.createLinearGradient(0, 0, c.width, c.height);
+  g.addColorStop(0, '#f59e0b'); g.addColorStop(0.5, '#fde68a'); g.addColorStop(1, '#d97706');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#451a03';
+  ctx.font = 'bold 20px system-ui';
+  ctx.textAlign = 'center';
+  ctx.fillText('✨ اكشط هنا بإصبعك ✨', c.width / 2, c.height / 2 + 6);
+}
+
+function newScratchCard() {
+  SFX.click();
+  const pick = scratchRewards[Math.floor(Math.random() * scratchRewards.length)];
+  document.getElementById('scratch-text').textContent = pick;
+  initScratchCanvas();
+}
+
+function setupScratchEvents() {
+  const c = document.getElementById('scratch-canvas');
+  const scratchAt = (x, y) => {
+    const rect = c.getBoundingClientRect();
+    const cx = (x - rect.left) * (c.width / rect.width);
+    const cy = (y - rect.top) * (c.height / rect.height);
+    const ctx = c.getContext('2d');
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  c.addEventListener('mousedown', e => { scratchDrawing = true; scratchAt(e.clientX, e.clientY); });
+  window.addEventListener('mousemove', e => { if (scratchDrawing) scratchAt(e.clientX, e.clientY); });
+  window.addEventListener('mouseup', () => { scratchDrawing = false; });
+  c.addEventListener('touchstart', e => { scratchDrawing = true; scratchAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  c.addEventListener('touchmove', e => { if (scratchDrawing) scratchAt(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  c.addEventListener('touchend', () => { scratchDrawing = false; });
+}
+
+/* =========================================================================
+   9. GAME 5: MULTI-MODE CANVAS SPIN WHEEL
+   ========================================================================= */
+const wheelModes = {
+  foreplay: ["قبلة رقبة 30ث", "مساج دافئ", "همس مثير", "عناق ضيق", "لمس ناعم", "قبلة شغوفة"],
+  penalties: ["خلع قطعة", "15 قبلة", "أمر مطاع", "رقصة إغراء", "خضوع دقيقتين", "مساج 3 دقائق"],
+  positions: ["الفارسة", "الملعقة", "اللوتس", "حافة السرير", "الخلفية", "الجسر المرفوع"],
+  quick: ["سؤال صراحة", "تحدي جرأة", "تبديل أدوار", "نرد ثلاثي", "كشط كرت", "دقيقة صمت"]
+};
+const wheelColors = ['#0284c7', '#ff2a6d', '#7209b7', '#f59e0b', '#059669', '#e11d48', '#2563eb', '#d946ef'];
+let curWheelMode = 'foreplay';
+let wheelAngle = 0, wheelSpinning = false;
+
+function setWheelMode(mode, btn) {
+  SFX.click();
+  curWheelMode = mode;
+  document.querySelectorAll('#sec-wheel .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  drawWheel();
+}
+function addWheelItem() {
+  const inp = document.getElementById('custom-wheel-in');
+  const val = inp.value.trim();
+  if (!val) return;
+  wheelModes[curWheelMode].push(val);
+  inp.value = '';
+  drawWheel();
+  showToast('✅ تمت إضافة الخيار للعجلة!');
+}
+function drawWheel() {
+  const c = document.getElementById('wheel-canvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const items = wheelModes[curWheelMode];
+  const n = items.length;
+  const arc = (Math.PI * 2) / n;
+  const cx = c.width / 2, cy = c.height / 2, r = cx - 8;
+  ctx.clearRect(0, 0, c.width, c.height);
+
+  for (let i = 0; i < n; i++) {
+    const start = wheelAngle + i * arc;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, start, start + arc);
+    ctx.closePath();
+    ctx.fillStyle = wheelColors[i % wheelColors.length];
+    ctx.fill();
+    ctx.strokeStyle = '#0b0614'; ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(start + arc / 2);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 14px system-ui';
+    ctx.fillText(items[i].slice(0, 14), r - 14, 5);
+    ctx.restore();
+  }
+  // Center hub
+  ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+  ctx.fillStyle = '#0b0614'; ctx.fill();
+  ctx.strokeStyle = '#f5b041'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.font = '18px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('❤️', cx, cy + 6);
+}
+function spinWheel() {
+  if (wheelSpinning) return;
+  wheelSpinning = true;
+  document.getElementById('wheel-result').textContent = 'جاري الدوران...';
+  let vel = 0.35 + Math.random() * 0.25;
+  const step = () => {
+    wheelAngle += vel;
+    vel *= 0.985;
+    drawWheel();
+    if (vel > 0.004) {
+      if (Math.random() < 0.25) SFX.tick();
+      requestAnimationFrame(step);
+    } else {
+      wheelSpinning = false;
+      SFX.chime();
+      const items = wheelModes[curWheelMode];
+      const n = items.length;
+      const arc = (Math.PI * 2) / n;
+      // Pointer is at top (-PI/2)
+      let norm = ((-Math.PI / 2 - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const idx = Math.floor(norm / arc) % n;
+      document.getElementById('wheel-result').textContent = `🎉 النتيجة: ${items[idx]}`;
+    }
+  };
+  requestAnimationFrame(step);
+}
+
+/* =========================================================================
+   10. GAME 6: TRIPLE 3D PASSION DICE + TIMER
+   ========================================================================= */
+const diceData = {
+  actions: [
+    ["تقبيل بطيء", "عناق دافئ", "همس رومانسي", "لمس ناعم", "تدليك هادئ"],
+    ["تقبيل عميق", "مداعبة ناعمة", "تدليك مثير", "همس جريء", "تلامس بطيء"],
+    ["قبلات شغوفة", "مداعبة جريئة", "إغراء بطيء", "مساج حسي", "قيادة كاملة"],
+    ["مداعبة بلا توقف", "إثارة قصوى", "قبلات متلاحقة", "سيطرة تامة", "شغف كامل"]
+  ],
+  bodies: ["الرقبة والأذن", "الشفاه", "الصدر", "أسفل الظهر", "الكتفين", "الفخذين", "الخصر"],
+  styles: ["ببطء شديد (60ث)", "بإيقاع متصاعد (90ث)", "مع تغطية العينين", "بهمسات دافئة", "بدون استخدام اليدين", "لمدة دقيقتين"]
+};
+let diceTimerIv = null;
+
+function rollTripleDice() {
+  SFX.dice();
+  ['die1', 'die2', 'die3'].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.add('rolling');
+    setTimeout(() => el.classList.remove('rolling'), 300);
+  });
+  const acts = diceData.actions[currentLevel];
+  document.getElementById('d1-val').textContent = acts[Math.floor(Math.random() * acts.length)];
+  document.getElementById('d2-val').textContent = diceData.bodies[Math.floor(Math.random() * diceData.bodies.length)];
+  document.getElementById('d3-val').textContent = diceData.styles[Math.floor(Math.random() * diceData.styles.length)];
+}
+function startDiceTimer(sec) {
+  SFX.click();
+  clearInterval(diceTimerIv);
+  let r = sec;
+  const upd = () => {
+    const m = String(Math.floor(r / 60)).padStart(2, '0');
+    const s = String(r % 60).padStart(2, '0');
+    document.getElementById('dice-timer').textContent = `${m}:${s}`;
+  };
+  upd();
+  diceTimerIv = setInterval(() => {
+    r--; upd();
+    if (r <= 0) { clearInterval(diceTimerIv); SFX.chime(); document.getElementById('dice-timer').textContent = 'انتهى الوقت! 🔥'; }
+  }, 1000);
+}
+function stopDiceTimer() { clearInterval(diceTimerIv); }
+
+/* =========================================================================
+   11. GAME 7: 7-STAGE ESCALATION JOURNEY
+   ========================================================================= */
+const stripStages = [
+  { t: "المرحلة 1: كسر الحواجز البصرية", d: "اجلسا متقابلين في إضاءة هادئة، تواصل بصري عميق لمدة دقيقة، مع خلع أول قطعة خارجية.", c: ["تواصل بصري لدقيقة", "ابتسامة وهمسة حب", "خلع قطعة واحدة"] },
+  { t: "المرحلة 2: لغة اللمس الدافئ", d: "تدليك الرقبة والكتفين ببطء لإزالة التوتر وتنشيط حاسة اللمس.", c: ["تدليك الكتفين", "لمس الوجه والرقبة", "خلع قطعة ثانية"] },
+  { t: "المرحلة 3: القبلات المتدرجة", d: "قبلات بطيئة تبدأ من الشفاه وتنتقل للرقبة والأذن.", c: ["قبلة طويلة 30ث", "قبلات الرقبة", "عناق متلاصق"] },
+  { t: "المرحلة 4: همس الرغبات", d: "كل طرف يهمس في أذن الآخر بما يتمنى أن يحدث في الدقائق القادمة.", c: ["همسة الزوج", "همسة الزوجة", "خلع قطعة ثالثة"] },
+  { t: "المرحلة 5: استكشاف الحواس", d: "مداعبة ناعمة ومتبادلة بالتركيز على المناطق الأكثر حساسية.", c: ["مداعبة لمدة دقيقتين", "تبديل الأدوار", "تلامس جلدي دافئ"] },
+  { t: "المرحلة 6: قمة الترقب", d: "تلامس جسدي كامل بدون حواجز مع إيقاع بطيء يرفع الشغف لأقصاه.", c: ["عناق كامل", "قبلات شغوفة", "الاستعداد للانطلاق"] },
+  { t: "المرحلة 7: الاندماج الكامل 🔥", d: "افتحا موسوعة الوضعيات 3D واختارا وضعية عشوائية وانطلقا بلا قيود!", c: ["اختيار وضعية 3D", "الاستمتاع الكامل!"] }
+];
+let stripIdx = 0, stripTimerIv = null;
+
+function renderStrip() {
+  const s = stripStages[stripIdx];
+  document.getElementById('strip-badge').textContent = `${stripIdx + 1} / 7`;
+  document.getElementById('strip-prog').style.width = `${((stripIdx + 1) / 7) * 100}%`;
+  document.getElementById('strip-title').textContent = s.t;
+  document.getElementById('strip-desc').textContent = s.d;
+  document.getElementById('strip-checks').innerHTML = s.c.map(item =>
+    `<label style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.04); padding:8px 10px; border-radius:10px; margin-bottom:6px; font-size:0.84rem; cursor:pointer;">
+      <input type="checkbox" style="width:17px; height:17px; accent-color:var(--pink);"> ${item}
+    </label>`
+  ).join('');
+}
+function nextStrip() { SFX.click(); if (stripIdx < 6) { stripIdx++; renderStrip(); } else { SFX.chime(); navTo('sec-positions'); } }
+function resetStrip() { SFX.click(); stripIdx = 0; clearInterval(stripTimerIv); document.getElementById('strip-timer').textContent = '02:00'; renderStrip(); }
+function startStripTimer(sec) {
+  SFX.click(); clearInterval(stripTimerIv); let r = sec;
+  stripTimerIv = setInterval(() => {
+    r--;
+    document.getElementById('strip-timer').textContent = `${String(Math.floor(r/60)).padStart(2,'0')}:${String(r%60).padStart(2,'0')}`;
+    if (r <= 0) { clearInterval(stripTimerIv); SFX.chime(); }
+  }, 1000);
+}
+
+/* =========================================================================
+   12. GAME 8: SECRET FANTASY MATCH (30 FANTASIES - YES / MAYBE / NO)
+   ========================================================================= */
+const fantasiesDB = [
+  "تجربة وضعية جديدة تماماً من الموسوعة الليلة",
+  "تقييد اليدين بلطف بوشاح حريري أثناء المداعبة",
+  "تغطية العينين لزيادة التركيز على اللمس والهمس",
+  "جلسة مساج كامل للجسم بزيوت دافئة وعطرية",
+  "ممارسة العلاقة في مكان جديد بالمنزل غير غرفة النوم",
+  "التركيز على المداعبة البطيئة لمدة 20 دقيقة قبل اللقاء",
+  "تبادل الأدوار بحيث يقود الطرف الأقل مبادرة عادةً",
+  "إضاءة خافتة بالشموع مع موسيقى هادئة",
+  "تجربة وضعيات الوقوف أو الجلوس المبتكرة",
+  "قضاء ليلة كاملة بدون هواتف مخصصة لنا فقط",
+  "استحمام مشترك دافئ ومليء بالمداعبات",
+  "ارتداء ملابس خاصة ومثيرة يختارها الشريك",
+  "لعبة الأدوار (Roleplay) بسيناريو رومانسي ممتع",
+  "استخدام مكعب ثلج للمداعبة المثيرة على الرقبة والصدر",
+  "الحديث الجريء والهمس الصريح أثناء العلاقة",
+  "تطبيق وضعية الفارسة المعكوسة أو الجسر المرفوع",
+  "لقاء صباحي مفاجئ قبل الاستيقاظ الكامل",
+  "تخصيص 10 دقائق للقبلات العميقة فقط دون استعجال",
+  "تجربة وضعية التناغم المتبادل (69)",
+  "تنظيم ليلة فندقية خاصة خارج المنزل",
+  "استخدام لعبة رحلة السعادة كتمهيد كامل لليلة",
+  "الرقص البطيء المتلاصق قبل الانتقال للسرير",
+  "تطبيق وضعية حافة السرير أو الكرسي الملكي",
+  "تبادل رسائل شغف جريئة طوال اليوم قبل اللقاء",
+  "التقاط صور رومانسية خاصة تُحفظ بقفل سري",
+  "إطالة الترقب عبر التوقف والعودة أثناء المداعبة",
+  "تجربة وضعية الملعقة المفتوحة للاسترخاء الطويل",
+  "تحضير عشاء رومانسي على ضوء الشموع قبل اللعب",
+  "تخصيص يوم في الأسبوع ليكون 'ليلة بوكس السعادة'",
+  "تنفيذ قائمة قسائم حب متبادلة طوال الأسبوع"
+];
+let fanStage = 1; // 1: P1, 2: handoff, 3: P2, 4: results
+let fanP1 = {}, fanP2 = {};
+
+function renderFantasy() {
+  const c = document.getElementById('fantasy-container');
+  if (fanStage === 1 || fanStage === 3) {
+    const isP1 = fanStage === 1;
+    const data = isP1 ? fanP1 : fanP2;
+    const name = isP1 ? p1Name : p2Name;
+    const col = isP1 ? 'var(--blue)' : 'var(--pink)';
+    let html = `<h3 style="color:${col}; margin-bottom:4px;">دور ${name}: قيّم رغباتك سراً</h3>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">لن تظهر أي رغبة إلا إذا اتفق عليكما الطرفان!</p>`;
+    fantasiesDB.forEach((f, i) => {
+      const v = data[i] || '';
+      html += `<div class="fantasy-row">
+        <div style="font-size:0.84rem; font-weight:700;">${i+1}. ${f}</div>
+        <div class="fantasy-btns">
+          <button class="f-btn yes ${v==='yes'?'active':''}" onclick="rateFan(${i},'yes')">أحب ذلك ❤️</button>
+          <button class="f-btn maybe ${v==='maybe'?'active':''}" onclick="rateFan(${i},'maybe')">ممكن 🤔</button>
+          <button class="f-btn no ${v==='no'?'active':''}" onclick="rateFan(${i},'no')">لا ✖️</button>
+        </div>
+      </div>`;
+    });
+    html += `<button class="btn-primary dual" onclick="nextFanStage()">${isP1 ? 'حفظ وتسليم الهاتف للشريك ←' : 'كشف الرغبات المشتركة 💞'}</button>`;
+    c.innerHTML = html;
+  } else if (fanStage === 2) {
+    c.innerHTML = `<div style="text-align:center; padding:24px 10px;">
+      <div style="font-size:3rem; margin-bottom:10px;">🔐</div>
+      <h3 style="color:var(--gold); margin-bottom:8px;">تم حفظ اختيارات ${p1Name} بأمان!</h3>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">سلّم الهاتف الآن إلى <b style="color:var(--pink);">${p2Name}</b> لاختيار رغباته سراً.</p>
+      <button class="btn-primary" onclick="fanStage=3; renderFantasy(); window.scrollTo(0,0);">بدء دور ${p2Name} ←</button>
+    </div>`;
+  } else {
+    const matches = [];
+    fantasiesDB.forEach((f, i) => {
+      const a = fanP1[i], b = fanP2[i];
+      if ((a === 'yes' && b === 'yes') || (a === 'yes' && b === 'maybe') || (a === 'maybe' && b === 'yes')) {
+        matches.push({ text: f, strong: a === 'yes' && b === 'yes' });
+      }
+    });
+    SFX.chime();
+    let html = `<h3 style="color:var(--gold); text-align:center; margin-bottom:10px;">🎉 الرغبات المشتركة المتفق عليها (${matches.length})</h3>`;
+    if (!matches.length) {
+      html += `<p style="text-align:center; color:var(--text-muted); margin:16px 0;">لم تتطابق رغبات هذه المرة، جربا اختيار المزيد من الخيارات!</p>`;
+    } else {
+      matches.forEach(m => {
+        html += `<div style="background:rgba(255,42,109,0.14); border-right:4px solid ${m.strong?'var(--pink)':'var(--gold)'}; border-radius:12px; padding:11px; margin-bottom:8px; font-size:0.88rem; font-weight:700;">
+          ${m.strong ? '🔥 تطابق قوي:' : '✨ توافق جميل:'} ${m.text}
+        </div>`;
+      });
+    }
+    html += `<button class="btn-primary dual" onclick="resetFantasy()">🔄 إعادة الاختبار من جديد</button>`;
+    c.innerHTML = html;
+  }
+}
+function rateFan(i, val) {
+  SFX.click();
+  if (fanStage === 1) fanP1[i] = val; else fanP2[i] = val;
+  renderFantasy();
+}
+function nextFanStage() { SFX.click(); fanStage++; renderFantasy(); window.scrollTo(0, 0); }
+function resetFantasy() { SFX.click(); fanStage = 1; fanP1 = {}; fanP2 = {}; renderFantasy(); }
+
+/* =========================================================================
+   13. GAME 9: GUIDED SENSUAL MASSAGE
+   ========================================================================= */
+const massageModes = [
+  [
+    { z: "الرقبة والكتفان", t: "استخدم ضغطاً هادئاً بالإبهامين بحركات دائرية بطيئة لإذابة التوتر المتراكم." },
+    { z: "أعلى الظهر والعمود الفقري", t: "مرّر راحتي اليدين ببطء على جانبي العمود الفقري صعوداً وهبوطاً بزيت دافئ." },
+    { z: "أسفل الظهر والخصر", t: "حركات عريضة ودائرية ناعمة تمنح شعوراً عميقاً بالاسترخاء." },
+    { z: "الذراعان والكفان", t: "دلّك راحة اليد والأصابع بلطف لتنشيط النهايات العصبية المريحة." },
+    { z: "الساقان والقدمان", t: "اختم الجلسة بتدليك هادئ لباطن القدمين لراحة تامة." }
+  ],
+  [
+    { z: "الرقبة وخلف الأذن", t: "لمسات خفيفة جداً بأطراف الأصابع تتخللها قبلات دافئة وهادئة." },
+    { z: "الكتفان والترقوة", t: "انسياب بطيء لليدين مع تواصل بصري وابتسامات رومانسية." },
+    { z: "الظهر بالكامل", t: "تمريرات طويلة ناعمة جداً تلامس الجلد برقة متناهية." },
+    { z: "الخصر والجانبان", t: "احتضان خفيف للخصر مع تدليك دائري يبعث الدفء." },
+    { z: "الوجه وفروة الرأس", t: "تدليك ناعم لفروة الرأس ينهي الجلسة بحميمية عالية." }
+  ],
+  [
+    { z: "الرقبة والصدر العلوي", t: "تمريرات بطيئة جداً بزيت دافئ مع أنفاس قريبة وهمسات مثيرة." },
+    { z: "أسفل الظهر", t: "ضغط حسي دافئ يتحول تدريجياً للمسات ريشية خفيفة ترفع القشعريرة." },
+    { z: "الفخذان من الداخل والخارج", t: "حركات صاعدة وهابطة ببطء شديد لزيادة الترقب والإثارة." },
+    { z: "الخصر والبطن", t: "دوائر ناعمة حول الخصر تتبعها قبلات متفرقة بطيئة." },
+    { z: "الختام الشغوف", t: "تلامس جسدي كامل يمهّد للانتقال مباشرة لموسوعة الوضعيات 3D!" }
+  ]
+];
+let msgMode = 0, msgStep = 0, msgSwap = false, msgTimerIv = null;
+
+function setMassageMode(m, btn) {
+  SFX.click(); msgMode = m; msgStep = 0;
+  document.querySelectorAll('#sec-massage .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  updateMassageUI();
+}
+function updateMassageUI() {
+  const s = massageModes[msgMode][msgStep];
+  document.getElementById('msg-giver').textContent = msgSwap ? p2Name : p1Name;
+  document.getElementById('msg-receiver').textContent = msgSwap ? p1Name : p2Name;
+  document.getElementById('msg-step-num').textContent = `المنطقة ${msgStep + 1} من 5`;
+  document.getElementById('msg-zone').textContent = s.z;
+  document.getElementById('msg-tech').textContent = s.t;
+}
+function nextMsgStep() { SFX.click(); msgStep = (msgStep + 1) % 5; updateMassageUI(); }
+function prevMsgStep() { SFX.click(); msgStep = (msgStep + 4) % 5; updateMassageUI(); }
+function swapMassageRoles() { SFX.click(); msgSwap = !msgSwap; updateMassageUI(); showToast('🔄 تم تبديل الأدوار!'); }
+function startMsgTimer(sec) {
+  SFX.click(); clearInterval(msgTimerIv); let r = sec;
+  msgTimerIv = setInterval(() => {
+    r--;
+    document.getElementById('msg-timer').textContent = `${String(Math.floor(r/60)).padStart(2,'0')}:${String(r%60).padStart(2,'0')}`;
+    if (r <= 0) { clearInterval(msgTimerIv); SFX.chime(); showToast('⏰ انتهى وقت المنطقة! انتقلا للتالية'); }
+  }, 1000);
+}
+
+/* =========================================================================
+   14. GAME 10: ICEBREAKERS PACK (3 TABS)
+   ========================================================================= */
+const iceDB = [
+  [
+    "هل تفضل: ليلة رومانسية هادئة على ضوء الشموع أم ليلة مليئة بالمغامرة والجرأة؟",
+    "هل تفضل: جلسة مساج طويلة لمدة ساعة أم سهرة ألعاب وتحديات؟",
+    "هل تفضل: عطلة في كوخ جبلي دافئ أم على شاطئ استوائي؟",
+    "هل تفضل: المبادرة المفاجئة في الصباح أم السهر المتأخر ليلاً؟",
+    "هل تفضل: سماع كلمات الحب باستمرار أم التعبير باللمس والأفعال؟",
+    "هل تفضل: تجربة وضعية جديدة كل أسبوع أم إتقان وضعيتنا المفضلة؟"
+  ],
+  [
+    "من الأكثر رومانسية ومفاجآت في العلاقة؟",
+    "من الأكثر جرأة في بدء الألعاب الزوجية؟",
+    "من الأكثر غيرة عندما يتعلق الأمر بالشريك؟",
+    "من يقع في الضحك أولاً أثناء اللحظات الجادة؟",
+    "من الأكثر إتقاناً لجلسات المساج والتدليك؟",
+    "من يشتاق للآخر أسرع عند الابتعاد ليوم واحد؟"
+  ],
+  [
+    "ما اللحظة التي شعرت فيها بأعمق حب وتقدير لي مؤخراً؟",
+    "كيف يمكنني أن أجعلك تشعر بسعادة أكبر في حياتنا اليومية؟",
+    "ما الحلم المشترك الذي تتمنى أن نحققه معاً خلال السنوات القادمة؟",
+    "ما أكثر شيء تحبه في الطريقة التي نتعامل بها معاً؟",
+    "ما الذكرى التي تبتسم تلقائياً كلما خطرت ببالك عنا؟",
+    "ما الشيء الصغير الذي أفعله ويعني لك الكثير؟"
+  ]
+];
+let iceTab = 0, iceIdx = 0;
+
+function setIceTab(t, btn) {
+  SFX.click(); iceTab = t; iceIdx = 0;
+  document.querySelectorAll('#sec-ice .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderIceCard();
+}
+function renderIceCard() {
+  document.getElementById('ice-card-text').textContent = iceDB[iceTab][iceIdx];
+}
+function nextIceCard() {
+  SFX.click();
+  iceIdx = (iceIdx + 1) % iceDB[iceTab].length;
+  renderIceCard();
+}
+
+/* =========================================================================
+   15. GAME 11: LOVE COUPONS
+   ========================================================================= */
+const defaultCoupons = [
+  { id: 1, title: "💆‍♀️ جلسة مساج ملكي لمدة 20 دقيقة", used: false },
+  { id: 2, title: "🔥 ليلة كاملة بقيادتك واختيارك للوضعيات", used: false },
+  { id: 3, title: "🍽️ عشاء رومانسي خاص من تحضيري", used: false },
+  { id: 4, title: "💋 قسيمة 30 قبلة في أي وقت تطلبها", used: false },
+  { id: 5, title: "🎬 سهرة فيلم مع عناق ومشروباتك المفضلة", used: false },
+  { id: 6, title: "🤫 طلب جريء واحد مطاع بلا أي نقاش!", used: false }
+];
+let coupons = JSON.parse(localStorage.getItem('bs_coupons') || 'null') || defaultCoupons;
+
+function renderCoupons() {
+  const list = document.getElementById('coupons-list');
+  list.innerHTML = coupons.map((c, idx) => `
+    <div class="coupon-card ${c.used ? 'used' : ''}">
+      <div style="font-size:0.9rem; font-weight:800;">${c.title}</div>
+      <button class="btn-icon ${c.used ? '' : 'accent'}" onclick="useCoupon(${idx})">
+        ${c.used ? '✅ مستخدمة' : 'استخدام'}
+      </button>
+    </div>
+  `).join('');
+}
+function useCoupon(idx) {
+  SFX.chime();
+  coupons[idx].used = !coupons[idx].used;
+  localStorage.setItem('bs_coupons', JSON.stringify(coupons));
+  renderCoupons();
+}
+function addCustomCoupon() {
+  const inp = document.getElementById('new-coupon-in');
+  const val = inp.value.trim();
+  if (!val) return;
+  coupons.unshift({ id: Date.now(), title: `🎟️ ${val}`, used: false });
+  localStorage.setItem('bs_coupons', JSON.stringify(coupons));
+  inp.value = '';
+  renderCoupons();
+  showToast('🎟️ تمت إضافة القسيمة بنجاح!');
+}
+function resetCoupons() {
+  SFX.click();
+  coupons.forEach(c => c.used = false);
+  localStorage.setItem('bs_coupons', JSON.stringify(coupons));
+  renderCoupons();
+  showToast('🔄 تم تجديد جميع القسائم!');
+}
+
+/* =========================================================================
+   16. OFFLINE DOWNLOAD, COPY & SHARE
+   ========================================================================= */
+function downloadAppFile() {
+  SFX.chime();
+  const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "Box_AlSaada.html";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast("✅ تم تنزيل تطبيق بوكس السعادة (Box_AlSaada.html)!");
+}
+function copyAppCode() {
+  SFX.click();
+  const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const ta = document.createElement("textarea");
+  ta.value = html; document.body.appendChild(ta); ta.select();
+  document.execCommand("copy"); document.body.removeChild(ta);
+  showToast("✅ تم نسخ كود التطبيق بالكامل!");
+}
+function shareApp() {
+  const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const file = new File([html], "Box_AlSaada.html", { type: "text/html" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    navigator.share({ title: "تطبيق بوكس السعادة 3D", text: "افتح هذا الملف على هاتفك ❤️", files: [file] }).catch(() => {});
+  } else {
+    downloadAppFile();
+  }
+}
+
+/* =========================================================================
+   17. INITIALIZATION
+   ========================================================================= */
+window.onload = function() {
+  // Inject Split Logo everywhere
+  document.getElementById('header-logo').innerHTML = getSplitLogoSVG(38);
+  document.getElementById('hero-logo').innerHTML = getSplitLogoSVG(64);
+  document.getElementById('modal-logo').innerHTML = getSplitLogoSVG(36);
+  document.getElementById('pin-logo-holder').innerHTML = getSplitLogoSVG(74);
+
+  setupPWAIconsAndManifest();
+  applyPartnerNames();
+
+  // Check PIN Lock
+  if (savedPin) {
+    document.getElementById('pin-screen').classList.add('active');
+  }
+
+  // Init 3D Engine & Orbit Controls
+  resize3DCanvas();
+  attachOrbitControls(document.getElementById('canvas-3d'));
+  attachOrbitControls(document.getElementById('canvas-3d-zoom'));
+  window.addEventListener('resize', resize3DCanvas);
+  renderPosCard();
+  animate3DLoop();
+
+  // Init All Games
+  renderBoard();
+  setupScratchEvents();
+  newScratchCard();
+  drawWheel();
+  renderStrip();
+  renderFantasy();
+  updateMassageUI();
+  renderIceCard();
+  renderCoupons();
+};
+</script>
+</body>
+</html>
